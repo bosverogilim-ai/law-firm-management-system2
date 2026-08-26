@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valour Chambers — Website &amp; Dashboard User Guide | Senux Digital Solutions</title>
+<style>
+:root{
+  --navy:#132743;
+  --blue:#224676;
+  --mid:#3A6FB0;
+  --gold:#FFC80D;
+  --bg:#F3F7FC;
+  --bg2:#E4EEF9;
+  --line:#E1EAF5;
+  --line2:#D6E4F2;
+  --ink:#4A5A70;
+  --ink2:#5A6A80;
+  --muted:#6B7A90;
+  --faint:#8A98AC;
+  --green:#1E9E5A;
+  --greenbg:#F1F9F2;
+  --greenline:#CFE9D3;
+  --serif:Georgia,'Times New Roman',Times,serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  font-family:var(--sans);
+  color:var(--ink);
+  font-size:15px;
+  line-height:1.65;
+}
+.sheet{
+  max-width:960px;
+  margin:0 auto;
+  background:#fff;
+  box-shadow:0 10px 40px rgba(19,39,67,.08);
+}
+
+/* ---------- top bar ---------- */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:16px 46px;border-bottom:1px solid var(--line);
+}
+.wordmark{display:flex;align-items:center;gap:10px}
+.chip{
+  width:34px;height:34px;border-radius:9px;background:var(--blue);color:var(--gold);
+  font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;
+  font-family:Arial,Helvetica,sans-serif;flex:none;
+}
+.chip.sm{width:30px;height:30px;border-radius:8px;font-size:16px}
+.wordmark b{color:var(--navy);font-size:18px;font-weight:800;letter-spacing:.3px}
+.wordmark b span{color:var(--mid)}
+.tagline{font-size:12px;color:var(--muted)}
+
+/* ---------- cover ---------- */
+.cover{
+  background:var(--navy);
+  background-image:linear-gradient(135deg,#132743 0%,#224676 60%,#3A6FB0 130%);
+  color:#fff;padding:66px 46px 60px;
+}
+.pill{
+  display:inline-block;background:rgba(255,255,255,.10);border:1px solid rgba(255,200,13,.5);
+  border-radius:999px;padding:7px 15px;font-size:11.5px;font-weight:700;color:var(--gold);
+  letter-spacing:.6px;text-transform:uppercase;
+}
+.cover h1{
+  font-family:var(--serif);font-size:44px;line-height:1.14;font-weight:800;
+  margin:20px 0 0;color:#fff;
+}
+.cover .lede{font-size:16.5px;line-height:1.65;color:#CFE0F2;margin-top:16px;max-width:640px}
+.cover .meta{
+  margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,255,255,.16);
+  display:flex;flex-wrap:wrap;gap:34px;font-size:13px;color:#CFE0F2;
+}
+.cover .meta b{display:block;color:#fff;font-size:14px;font-weight:800;margin-bottom:2px}
+
+/* ---------- layout ---------- */
+.body{padding:0 46px 30px}
+section{padding-top:36px}
+.kicker{
+  font-size:11.5px;font-weight:800;letter-spacing:1.4px;color:var(--mid);text-transform:uppercase;
+}
+h2{
+  font-family:var(--serif);font-size:29px;line-height:1.22;font-weight:800;color:var(--navy);
+  margin:10px 0 0;
+}
+h3{
+  font-family:var(--sans);font-size:19px;font-weight:800;color:var(--blue);
+  margin:34px 0 6px;
+}
+h4{font-size:15.5px;font-weight:800;color:var(--navy);margin:22px 0 4px}
+p{margin:10px 0}
+a{color:var(--blue)}
+strong{color:var(--blue)}
+.rule{height:1px;background:var(--line);margin:34px 0 0}
+
+/* ---------- table of contents ---------- */
+.toc{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin-top:18px}
+.toc ol{margin:0;padding-left:20px}
+.toc > ol > li{margin:7px 0;font-weight:800;color:var(--navy)}
+.toc ol ol{padding-left:18px;margin:4px 0 10px}
+.toc ol ol li{font-weight:400;color:var(--ink2);font-size:14px;margin:2px 0}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+
+/* ---------- cards ---------- */
+.grid{display:grid;gap:12px;margin-top:16px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:1fr 1fr 1fr}
+.card{background:var(--bg);border-radius:12px;padding:16px 18px}
+.card b{display:block;color:var(--blue);font-size:14.5px;font-weight:800}
+.card p{margin:6px 0 0;font-size:13.5px;line-height:1.55;color:var(--ink2)}
+.card.plain{background:#fff;border:1px solid var(--line)}
+
+.note{
+  background:var(--bg);border-left:4px solid var(--mid);border-radius:0 10px 10px 0;
+  padding:14px 18px;margin:18px 0;font-size:14px;
+}
+.note b{color:var(--blue)}
+.tip{background:var(--greenbg);border-left-color:var(--green)}
+.tip b{color:#1A7A46}
+.warn{background:#FFF6F6;border-left-color:#B4433B}
+.warn b{color:#B4433B}
+
+/* ---------- screenshots ---------- */
+figure{margin:18px 0 6px}
+figure img{
+  display:block;width:100%;height:auto;border:1px solid var(--line2);border-radius:10px;
+  background:#fff;
+}
+figcaption{
+  font-size:12.5px;color:var(--faint);margin-top:8px;text-align:center;font-style:italic;
+}
+
+/* ---------- steps ---------- */
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+ol.steps li{
+  counter-increment:s;position:relative;padding:0 0 0 40px;margin:11px 0;font-size:14.5px;
+}
+ol.steps li::before{
+  content:counter(s);position:absolute;left:0;top:1px;
+  width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;
+  font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;
+}
+ul.plain{margin:10px 0;padding-left:20px}
+ul.plain li{margin:6px 0}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+th{
+  text-align:left;background:var(--bg);color:var(--blue);font-weight:800;font-size:12px;
+  letter-spacing:.5px;text-transform:uppercase;padding:11px 14px;border-bottom:2px solid var(--line);
+}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2)}
+td:first-child{color:var(--navy);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+
+/* ---------- tab block ---------- */
+.tab{border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:18px 0}
+.tab > h4{margin-top:0;font-size:17px;color:var(--blue);display:flex;align-items:center;gap:9px}
+.tab .who{
+  display:inline-block;background:var(--bg2);color:var(--blue);border-radius:999px;
+  padding:3px 11px;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;
+  vertical-align:middle;
+}
+.tab p{font-size:14.5px}
+.tab p.use{color:var(--muted);font-size:13.5px;margin-top:8px}
+.tab p.use b{color:var(--blue)}
+
+/* ---------- footer (Senux) ---------- */
+.senux-footer{padding:34px 46px 12px;border-top:1px solid var(--line);margin-top:40px}
+.senux-footer .lede{font-size:12.5px;line-height:1.7;color:var(--muted);margin-top:12px;max-width:520px}
+.svc-head{text-align:center;padding:26px 46px 4px}
+.svc-head .kicker{color:var(--mid)}
+.svc-head h3{font-family:var(--serif);font-size:25px;color:var(--navy);margin:10px 0 0;font-weight:800}
+.svc-head p{font-size:14.5px;color:var(--muted);max-width:440px;margin:10px auto 0}
+.services{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding:20px 46px 8px}
+.svc{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.svc .ico{background:var(--bg);padding:20px 10px;text-align:center}
+.svc .txt{padding:15px 16px 18px}
+.svc .txt b{display:block;font-size:14.5px;font-weight:800;color:var(--blue)}
+.svc .txt p{font-size:13px;line-height:1.55;color:var(--ink2);margin:6px 0 0}
+.svc .txt a{display:inline-block;margin-top:12px;font-size:13px;font-weight:800;color:var(--blue);text-decoration:none}
+.contact-strip{padding:16px 46px 6px}
+.contact-strip .inner{border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;line-height:1.85;color:var(--ink)}
+.contact-strip a{font-weight:700;text-decoration:none}
+.socials{text-align:center;padding:14px 46px 4px}
+.socials a{
+  display:inline-block;width:32px;height:32px;background:var(--blue);border-radius:8px;
+  text-align:center;line-height:32px;color:#fff;font-size:12px;font-weight:800;
+  margin:0 4px;text-decoration:none;font-family:Arial,Helvetica,sans-serif;
+}
+.socials a.wa{background:#25D366}
+.copy{text-align:center;padding:14px 46px 34px;font-size:11px;line-height:1.7;color:var(--faint)}
+.copy a{color:var(--faint);text-decoration:underline}
+
+/* ---------- print ---------- */
+@page{size:A4;margin:14mm 12mm}
+@media print{
+  body{background:#fff;font-size:10.5pt;line-height:1.5}
+  .sheet{box-shadow:none;max-width:none}
+  .topbar,.body,.senux-footer,.svc-head,.services,.contact-strip,.socials,.copy{padding-left:0;padding-right:0}
+  .cover{padding:34px 26px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cover h1{font-size:30pt}
+  h2{font-size:19pt}
+  h3{font-size:13pt}
+  section{page-break-inside:auto}
+  figure,table,.note,.card,ol.steps li{page-break-inside:avoid}
+  .tab{page-break-inside:auto}
+  h2,h3,h4{page-break-after:avoid}
+  .page-break{page-break-before:always}
+  figure img{max-height:196mm;width:auto;max-width:100%;margin:0 auto}
+  a{color:var(--blue);text-decoration:none}
+  .services{grid-template-columns:1fr 1fr 1fr !important;gap:9px !important}
+  .services .svc .ico{padding:12px 8px !important}
+  .services .svc .txt{padding:11px 12px 13px !important}
+  .services .svc .txt p{font-size:9pt !important}
+  .g2,.g3{grid-template-columns:1fr 1fr !important}
+}
+@media (max-width:760px){
+  .body,.topbar,.senux-footer,.svc-head,.services,.contact-strip,.socials,.copy{padding-left:20px;padding-right:20px}
+  .cover{padding:44px 20px}
+  .cover h1{font-size:31px}
+  .g2,.g3,.services{grid-template-columns:1fr}
+  .tagline{display:none}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- ============ TOP BAR ============ -->
+  <div class="topbar">
+    <div class="wordmark">
+      <div class="chip">S</div>
+      <b>Senux<span> Digital</span></b>
+    </div>
+    <div class="tagline">Custom Business Software &amp; Automation</div>
+  </div>
+
+  <!-- ============ COVER ============ -->
+  <div class="cover">
+    <span class="pill">User Guide &middot; Version 1.0</span>
+    <h1>Valour Chambers<br>Website &amp; Management System</h1>
+    <p class="lede">
+      A plain-English guide to your new website, your staff dashboard and your client portal —
+      what every screen is for, and how to use it day to day. No technical knowledge needed.
+    </p>
+    <div class="meta">
+      <div><b>Prepared for</b>Valour Chambers — Barristers &amp; Solicitors</div>
+      <div><b>Prepared by</b>Senux Digital Solutions</div>
+      <div><b>Covers</b>Public website, Staff dashboard, Client portal</div>
+    </div>
+  </div>
+
+  <div class="body">
+
+  <!-- ============ 1. WELCOME ============ -->
+  <section id="welcome">
+    <div class="kicker">Start here</div>
+    <h2>Welcome to your new system</h2>
+    <p>
+      Your new platform is really <strong>three things joined together</strong>. Once you understand those
+      three parts, everything else in this guide will make sense.
+    </p>
+
+    <div class="grid g3">
+      <div class="card">
+        <b>1. Your public website</b>
+        <p>What the world sees. Anyone can visit it — read about the firm, browse your practice areas,
+        meet your lawyers, read articles and send you an enquiry.</p>
+      </div>
+      <div class="card">
+        <b>2. Your staff dashboard</b>
+        <p>Your private control room. You and your team sign in here to run the firm — website content,
+        enquiries, clients, cases, invoices, staff and reports.</p>
+      </div>
+      <div class="card">
+        <b>3. Your client portal</b>
+        <p>A private area for your clients. They sign in to follow their own case, read messages,
+        download documents and view their invoices.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>The golden rule:</b> nothing on your website is "locked in code". Almost every word, picture and
+      section you see on the public site can be changed by you from the dashboard — no developer needed.
+    </div>
+
+    <h3>What's in this guide</h3>
+    <div class="toc">
+      <ol>
+        <li><a href="#signin">Signing in and finding your way around</a>
+          <ol>
+            <li>How to sign in</li>
+            <li>Who sees what (staff roles)</li>
+            <li>How every screen is laid out</li>
+          </ol>
+        </li>
+        <li><a href="#website">Part 1 — Your public website, page by page</a>
+          <ol>
+            <li>Home, About, Practice Areas, Attorneys</li>
+            <li>Case Results, Testimonials, Insights, FAQs</li>
+            <li>Resources, Office Locations, Careers</li>
+            <li>Contact and Free Consultation</li>
+          </ol>
+        </li>
+        <li><a href="#dashboard">Part 2 — Your staff dashboard, tab by tab</a>
+          <ol>
+            <li>Dashboard (the overview screen)</li>
+            <li>Website group — Customization, Practice Areas, Attorneys, Case Studies, Testimonials, Blog, FAQs, Careers, Resources, Office Locations, Site Settings</li>
+            <li>CRM group — Enquiries, Consultations, Leads, Follow-ups, Referrals, Newsletter, Email Campaigns</li>
+            <li>Practice group — Clients, Cases, Tasks, Conflict Check, Documents, Knowledge Base</li>
+            <li>Finance group — Invoices, Expenses, Reports</li>
+            <li>HR &amp; Communication group — Leave, Attendance, Performance, Messages, Activity, Announcements</li>
+            <li>Administration group — Users, Roles, Branches, Workflow Automation, Compliance, Audit Logs</li>
+          </ol>
+        </li>
+        <li><a href="#portal">Part 3 — The client portal, tab by tab</a></li>
+        <li><a href="#howto">Part 4 — Everyday tasks, step by step</a></li>
+        <li><a href="#habits">Part 5 — Good habits, safety and common questions</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- ============ 2. SIGNING IN ============ -->
+  <section id="signin">
+    <div class="kicker">Chapter 1</div>
+    <h2>Signing in and finding your way around</h2>
+
+    <h3>How to sign in</h3>
+    <p>
+      Everyone — staff and clients — uses the <strong>same sign-in page</strong>. The system knows who you are
+      and automatically takes you to the right place.
+    </p>
+
+    <ol class="steps">
+      <li>Open your website and add <strong>/login</strong> to the end of the web address.</li>
+      <li>Type the email address and password given to you.</li>
+      <li>Tick <strong>Remember me</strong> if you're on your own computer, then press <strong>Sign In</strong>.</li>
+      <li>Staff land on the <strong>Management Dashboard</strong>. Clients land on their own <strong>Client Portal</strong>.</li>
+    </ol>
+
+    <figure>
+      <img src="screenshots/login.png" alt="The sign-in page">
+      <figcaption>The sign-in page — the single front door for both staff and clients.</figcaption>
+    </figure>
+
+    <div class="note tip">
+      <b>Tip:</b> Bookmark the sign-in page in your browser so you never have to type the address again.
+    </div>
+
+    <h3>Who sees what — staff roles</h3>
+    <p>
+      Not everyone needs to see everything. Each person is given a <strong>role</strong>, and the role decides
+      which tabs appear in their sidebar.
+    </p>
+
+    <table>
+      <tr><th>Role</th><th>What they can do</th></tr>
+      <tr><td>Super Admin</td><td>Everything, with no restrictions. Usually the firm's principal or IT contact. This is the only role that should manage other users.</td></tr>
+      <tr><td>Admin</td><td>Nearly everything — website content, clients, cases, money, staff. Also sees the Administration tabs.</td></tr>
+      <tr><td>Lawyer</td><td>Day-to-day legal work — clients, cases, tasks, documents, invoices and website content. Does not see the Administration tabs.</td></tr>
+      <tr><td>Staff</td><td>Support work — enquiries, appointments, documents, tasks and content. Does not see the Administration tabs.</td></tr>
+      <tr><td>Client</td><td>Only their own portal. A client can never see the staff dashboard, and never sees another client's records.</td></tr>
+    </table>
+
+    <div class="note warn">
+      <b>Important:</b> Clients are strictly separated. Every list a client sees is filtered to their own records only —
+      their own cases, their own documents, their own invoices. This is built in and cannot be switched off by mistake.
+    </div>
+
+    <h3>How every screen is laid out</h3>
+    <p>Once you know these four areas, you can find anything.</p>
+    <div class="grid g2">
+      <div class="card">
+        <b>The dark sidebar (left)</b>
+        <p>Your main menu. Tabs are grouped under headings — Website, CRM, Practice, Finance, HR &amp; Comms,
+        Administration — so related tools sit together. The tab you're on is highlighted.</p>
+      </div>
+      <div class="card">
+        <b>The top bar</b>
+        <p>Shows the name of the page you're on. On the right: <strong>View Site</strong> opens your public website
+        in a new tab, your name and role, and the power button to sign out.</p>
+      </div>
+      <div class="card">
+        <b>The main area</b>
+        <p>Where the work happens. Most tabs show a list with a coloured <strong>New</strong> button at the
+        top right, plus Edit and Delete on each row.</p>
+      </div>
+      <div class="card">
+        <b>Message bars</b>
+        <p>After you save something, a green bar confirms it worked. A red bar means something needs fixing —
+        it will tell you exactly which box to correct.</p>
+      </div>
+    </div>
+
+    <div class="note tip">
+      <b>The pattern that repeats everywhere:</b> open a tab &rarr; see a list &rarr; press <strong>New</strong> to add,
+      or <strong>Edit</strong> on a row to change &rarr; fill the form &rarr; press <strong>Save</strong>.
+      Learn it once and you can use every tab in the system.
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- ============ 3. PUBLIC WEBSITE ============ -->
+  <section id="website" class="page-break">
+    <div class="kicker">Chapter 2 &middot; Part 1</div>
+    <h2>Your public website, page by page</h2>
+    <p>
+      This is the part of the system your future clients meet first. Every page below is already live,
+      and every page can be edited by you from the dashboard (see <a href="#customization">Customization</a>).
+    </p>
+
+    <div class="tab">
+      <h4>Home</h4>
+      <p>
+        Your shop window. It opens with a rotating banner (you can add as many slides as you like), then flows
+        through a short introduction to the firm, your key strengths, your practice areas, notable case results,
+        client testimonials, a call to action, your team, contact details and your latest articles.
+      </p>
+      <p class="use"><b>Use it to:</b> make a strong first impression and guide visitors towards booking a consultation.</p>
+      <figure>
+        <img src="screenshots/home.png" alt="The public home page">
+        <figcaption>The top of the home page. This band — and every band below it — can be switched on, switched off or reworded from the dashboard.</figcaption>
+      </figure>
+    </div>
+
+    <div class="tab">
+      <h4>About</h4>
+      <p>
+        The firm's story — who you are, what you stand for, and why clients should trust you. It also links out to
+        your attorneys, testimonials, FAQs and careers pages.
+      </p>
+      <p class="use"><b>Use it to:</b> build confidence before a visitor picks up the phone.</p>
+      <figure>
+        <img src="screenshots/about.png" alt="The About page">
+        <figcaption>The About page.</figcaption>
+      </figure>
+    </div>
+
+    <div class="tab">
+      <h4>Practice Areas</h4>
+      <p>
+        A card for every area of law you handle. Clicking a card opens a full page for that area with its own
+        description and image. New areas you add in the dashboard appear here automatically — and also appear in
+        the website's top menu.
+      </p>
+      <p class="use"><b>Use it to:</b> show visitors you handle exactly the kind of matter they're worried about.</p>
+      <figure>
+        <img src="screenshots/practice-areas.png" alt="The Practice Areas page">
+        <figcaption>Practice Areas — driven entirely by the list you manage in the dashboard.</figcaption>
+      </figure>
+    </div>
+
+    <div class="tab">
+      <h4>Our Attorneys</h4>
+      <p>
+        Your team, with photo, position and a short profile. Each lawyer has their own profile page with a longer
+        biography, qualifications and contact details.
+      </p>
+      <p class="use"><b>Use it to:</b> put a human face on the firm — visitors trust people, not logos.</p>
+      <figure>
+        <img src="screenshots/attorneys.png" alt="The Attorneys page">
+        <figcaption>The Attorneys page.</figcaption>
+      </figure>
+    </div>
+
+    <div class="tab">
+      <h4>Case Results</h4>
+      <p>
+        Real matters you've handled and the outcomes you achieved, each with its own detail page.
+      </p>
+      <p class="use"><b>Use it to:</b> prove your track record with evidence rather than claims.</p>
+      <figure>
+        <img src="screenshots/case-studies.png" alt="The Case Results page">
+        <figcaption>Case Results.</figcaption>
+      </figure>
+    </div>
+
+    <div class="tab">
+      <h4>Testimonials</h4>
+      <p>What your clients say about you, with their name, role and photo.</p>
+      <p class="use"><b>Use it to:</b> let satisfied clients do your selling for you.</p>
+      <figure>
+        <img src="screenshots/testimonials.png" alt="The Testimonials page">
+        <figcaption>Testimonials.</figcaption>
+      </figure>
+    </div>
+
+    <div class="tab">
+      <h4>Insights (Blog)</h4>
+      <p>
+        Your articles and legal updates. Visitors can search articles, filter by category and browse your most
+        recent posts. Each article opens on its own page.
+      </p>
+      <p class="use"><b>Use it to:</b> show expertise, answer common questions in advance, and get found on Google.</p>
+      <figure>
+        <img src="screenshots/blog.png" alt="The Insights blog page">
+        <figcaption>Insights — your articles, with search and categories built in.</figcaption>
+      </figure>
+    </div>
+
+    <div class="tab">
+      <h4>FAQs</h4>
+      <p>Common questions with expandable answers, grouped by topic.</p>
+      <p class="use"><b>Use it to:</b> cut down the number of repetitive calls and emails your team handles.</p>
+      <figure>
+        <img src="screenshots/faqs.png" alt="The FAQs page">
+        <figcaption>FAQs.</figcaption>
+      </figure>
+    </div>
+
+    <div class="tab">
+      <h4>Downloads &amp; Resources</h4>
+      <p>Guides, checklists and forms visitors can download.</p>
+      <p class="use"><b>Use it to:</b> give real value up front, and to capture the attention of serious enquirers.</p>
+      <figure>
+        <img src="screenshots/resources.png" alt="The Resources page">
+        <figcaption>Downloads &amp; Resources.</figcaption>
+      </figure>
+    </div>
+
+    <div class="tab">
+      <h4>Office Locations</h4>
+      <p>Every office with its address, phone number, email and opening hours.</p>
+      <p class="use"><b>Use it to:</b> help walk-in clients find you, and to strengthen local search results.</p>
+      <figure>
+        <img src="screenshots/locations.png" alt="The Office Locations page">
+        <figcaption>Office Locations.</figcaption>
+      </figure>
+    </div>
+
+    <div class="tab">
+      <h4>Careers</h4>
+      <p>
+        Open positions at the firm. Each vacancy has its own page with an application form — applications land
+        straight in your dashboard.
+      </p>
+      <p class="use"><b>Use it to:</b> recruit without paying for a job board.</p>
+      <figure>
+        <img src="screenshots/careers.png" alt="The Careers page">
+        <figcaption>Careers.</figcaption>
+      </figure>
+    </div>
+
+    <div class="tab">
+      <h4>Contact</h4>
+      <p>
+        Your address, phone, email, map and a working contact form. Every message sent here is saved in the
+        dashboard under <strong>Enquiries</strong>, and an alert email is sent to the firm — so nothing gets lost.
+      </p>
+      <p class="use"><b>Use it to:</b> capture every enquiry in one place instead of across personal inboxes.</p>
+      <figure>
+        <img src="screenshots/contact.png" alt="The Contact page">
+        <figcaption>Contact — the form feeds directly into your dashboard.</figcaption>
+      </figure>
+    </div>
+
+    <div class="tab">
+      <h4>Free Consultation</h4>
+      <p>
+        A booking form where a visitor chooses a practice area and a preferred date, and describes their situation.
+        Bookings appear in the dashboard under <strong>Consultations</strong>, ready for you to confirm and assign
+        to a lawyer.
+      </p>
+      <p class="use"><b>Use it to:</b> turn website visitors into diary appointments automatically.</p>
+      <figure>
+        <img src="screenshots/consultation.png" alt="The Free Consultation booking page">
+        <figcaption>The Free Consultation booking page.</figcaption>
+      </figure>
+    </div>
+
+    <div class="note">
+      <b>Also on the website:</b> a newsletter sign-up box in the footer (subscribers are collected in the dashboard),
+      social media links, a WhatsApp button, and a friendly "page not found" screen if someone mistypes an address.
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- ============ 4. DASHBOARD ============ -->
+  <section id="dashboard" class="page-break">
+    <div class="kicker">Chapter 3 &middot; Part 2</div>
+    <h2>Your staff dashboard, tab by tab</h2>
+    <p>
+      This is where the firm is actually run. The tabs are grouped by what they're for, and we'll walk through
+      them in the same order they appear in your sidebar.
+    </p>
+
+    <!-- ---- DASHBOARD ---- -->
+    <h3 id="tab-dashboard">Dashboard — the overview screen</h3>
+    <p>
+      The first thing you see when you sign in: a one-glance summary of the firm today. Eight coloured tiles across
+      the top show <strong>active cases, total clients, revenue collected, outstanding money, pending consultations,
+      new enquiries, open leads</strong> and <strong>open tasks</strong>. Below them sit live panels for upcoming
+      deadlines, today's appointments, pending consultations, recent enquiries, recent payments and recent cases —
+      each with a <strong>View all</strong> button that jumps straight to the full list.
+    </p>
+    <p class="use"><b>Use it to:</b> start every morning. If a number looks wrong, click through and deal with it.</p>
+    <figure>
+      <img src="screenshots/admin-dashboard.png" alt="The management dashboard">
+      <figcaption>The Management Dashboard — your daily starting point.</figcaption>
+    </figure>
+
+    <!-- ================= WEBSITE GROUP ================= -->
+    <h3 class="page-break">Website group — everything the public sees</h3>
+    <p>These tabs control your public website. Change something here and it appears on the live site immediately.</p>
+
+    <div class="tab" id="customization">
+      <h4>Customization <span class="who">Page builder</span></h4>
+      <p>
+        The most powerful tab in the system. It breaks each public page into <strong>sections</strong> — the banner,
+        the introduction, the highlights, the call to action, and so on — and lets you edit each one.
+      </p>
+      <ul class="plain">
+        <li><strong>Change words and pictures</strong> in any section, without touching the design.</li>
+        <li><strong>Switch a section on or off</strong> with a visibility toggle. A section that's off simply
+        disappears from the page — nothing breaks.</li>
+        <li><strong>Add or remove repeating items</strong>, such as extra slides in the home page banner or extra
+        highlight boxes.</li>
+      </ul>
+      <p class="use"><b>Use it to:</b> reword your home page for a new campaign, swap the banner photo, or temporarily
+      hide a section you're not ready to show.</p>
+      <figure>
+        <img src="screenshots/admin-customization.png" alt="The Customization tab listing editable pages">
+        <figcaption>Customization — pick a page, and it tells you how many sections you can edit.</figcaption>
+      </figure>
+      <figure>
+        <img src="screenshots/admin-customization-edit.png" alt="Editing the home page sections">
+        <figcaption>Inside a page: each section has its own heading, text, image and on/off switch.</figcaption>
+      </figure>
+    </div>
+
+    <div class="tab">
+      <h4>Practice Areas</h4>
+      <p>
+        The master list of the areas of law you handle. Adding one here creates its card on the home page, its entry
+        in the website's drop-down menu, its own full page, and an option in the consultation booking form — all at once.
+      </p>
+      <p class="use"><b>Use it to:</b> launch a new service line in under two minutes.</p>
+      <figure><img src="screenshots/admin-practice-areas.png" alt="Managing practice areas"><figcaption>Practice Areas.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Attorneys</h4>
+      <p>
+        Your team profiles — photo, name, position, biography, qualifications, email and phone. You control the order
+        they appear in, and you can mark someone as featured or hide them without deleting their record.
+      </p>
+      <p class="use"><b>Use it to:</b> keep the team page current when someone joins, is promoted, or leaves.</p>
+      <figure><img src="screenshots/admin-attorneys.png" alt="Managing attorneys"><figcaption>Attorneys.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Case Studies</h4>
+      <p>Notable matters and their outcomes, with an image and a full write-up, shown publicly under Case Results.</p>
+      <p class="use"><b>Use it to:</b> publish a win as soon as it's safe to do so.</p>
+      <figure><img src="screenshots/admin-case-studies.png" alt="Managing case studies"><figcaption>Case Studies.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Testimonials</h4>
+      <p>Client quotes with the client's name, role, photo and star rating.</p>
+      <p class="use"><b>Use it to:</b> add a testimonial the moment a happy client sends you one.</p>
+      <figure><img src="screenshots/admin-testimonials.png" alt="Managing testimonials"><figcaption>Testimonials.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Blog <span class="who">All Posts &middot; New Post &middot; Categories</span></h4>
+      <p>
+        Your articles. This tab opens into three: <strong>All Posts</strong> (the full list), <strong>New Post</strong>
+        (write a new one) and <strong>Categories</strong> (the topic groups readers can filter by). Each post has a
+        title, cover image, summary, full text, category, author and publish switch — plus search-engine title and
+        description boxes so the article is found on Google.
+      </p>
+      <p class="use"><b>Use it to:</b> publish regularly. Fresh articles are the single cheapest way to bring new
+      visitors to a law firm website.</p>
+      <figure><img src="screenshots/admin-blog.png" alt="The blog post list"><figcaption>All blog posts.</figcaption></figure>
+      <figure><img src="screenshots/admin-blog-new.png" alt="Writing a new blog post"><figcaption>Writing a new post — save it as a draft first, then publish when you're ready.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>FAQs</h4>
+      <p>Questions and answers for the public FAQs page, grouped by category and shown in the order you set.</p>
+      <p class="use"><b>Use it to:</b> record the answer once, every time your team gets asked the same question twice.</p>
+      <figure><img src="screenshots/admin-faqs.png" alt="Managing FAQs"><figcaption>FAQs.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Careers</h4>
+      <p>Job vacancies — title, department, location, type, description and closing date. Applications submitted on the
+      website are stored against the vacancy.</p>
+      <p class="use"><b>Use it to:</b> advertise a role and collect applications in one place.</p>
+      <figure><img src="screenshots/admin-careers.png" alt="Managing careers"><figcaption>Careers.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Resources</h4>
+      <p>The downloadable guides, checklists and forms shown on your public Resources page.</p>
+      <p class="use"><b>Use it to:</b> share a useful document with the world without emailing it one person at a time.</p>
+      <figure><img src="screenshots/admin-resources.png" alt="Managing resources"><figcaption>Resources.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Office Locations</h4>
+      <p>Each office with address, phone, email, opening hours and map position.</p>
+      <p class="use"><b>Use it to:</b> add a new branch, or correct an address the day it changes.</p>
+      <figure><img src="screenshots/admin-locations.png" alt="Managing office locations"><figcaption>Office Locations.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Site Settings</h4>
+      <p>
+        The firm-wide details that appear across every page of the website: your <strong>logo</strong>, footer logo
+        and browser icon; your <strong>phone, email, address, office hours and WhatsApp number</strong>; your
+        <strong>social media links</strong>; the footer wording; and the default search-engine title and description.
+      </p>
+      <p class="use"><b>Use it to:</b> change your phone number once and have it update everywhere on the site at the same time.</p>
+      <figure><img src="screenshots/admin-settings.png" alt="Site settings"><figcaption>Site Settings — one place for details that appear on every page.</figcaption></figure>
+    </div>
+
+    <!-- ================= CRM GROUP ================= -->
+    <h3 class="page-break">CRM group — enquiries, prospects and marketing</h3>
+    <p>Everything to do with people who are <em>not yet</em> clients, and with staying in touch.</p>
+
+    <div class="tab">
+      <h4>Enquiries</h4>
+      <p>
+        Every message sent through the website contact form, with the sender's name, email, phone and subject.
+        Open one to read it in full and move it through its status — <strong>New &rarr; Read &rarr; Responded &rarr;
+        Closed</strong> — so your team always knows what has been handled.
+      </p>
+      <p class="use"><b>Use it to:</b> make sure no enquiry is ever forgotten in someone's personal inbox.</p>
+      <figure><img src="screenshots/admin-enquiries.png" alt="The enquiries list"><figcaption>Enquiries.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Consultations</h4>
+      <p>
+        Consultation requests booked from the website — the person's details, the practice area they chose, their
+        preferred date and their description of the matter. You assign a lawyer and set the status
+        (<strong>Pending, Confirmed, Completed, Cancelled</strong>).
+      </p>
+      <p class="use"><b>Use it to:</b> run your consultation diary. Confirm quickly — speed of response wins work.</p>
+      <figure><img src="screenshots/admin-consultations.png" alt="Consultation bookings"><figcaption>Consultations.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Leads</h4>
+      <p>
+        Your sales pipeline for prospective clients — where they came from, what they're worth, and how far along
+        they are (<strong>New, Contacted, Qualified, Proposal, Won, Lost</strong>). Enquiries and referrals that look
+        promising can be tracked here properly.
+      </p>
+      <p class="use"><b>Use it to:</b> see at a glance how much potential work is in play, and what needs chasing.</p>
+      <figure><img src="screenshots/admin-leads.png" alt="The leads pipeline"><figcaption>Leads.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Follow-ups</h4>
+      <p>Reminders to get back to someone on a given date, split into <strong>due</strong> and <strong>upcoming</strong>.</p>
+      <p class="use"><b>Use it to:</b> never lose a warm prospect because nobody remembered to call back.</p>
+      <figure><img src="screenshots/admin-follow-ups.png" alt="Follow-up reminders"><figcaption>Follow-ups.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Referrals</h4>
+      <p>A record of who sends work your way, and what came of it.</p>
+      <p class="use"><b>Use it to:</b> know which relationships actually produce business — and thank the right people.</p>
+      <figure><img src="screenshots/admin-referrals.png" alt="Referrals"><figcaption>Referrals.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Newsletter</h4>
+      <p>Everyone who has subscribed through the website footer, with the date they joined and whether they're still active.</p>
+      <p class="use"><b>Use it to:</b> build a mailing list you own, rather than renting an audience on social media.</p>
+      <figure><img src="screenshots/admin-newsletter.png" alt="Newsletter subscribers"><figcaption>Newsletter subscribers.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Email Campaigns</h4>
+      <p>
+        Write an email once and send it to your active newsletter subscribers. You can save it as a draft first and
+        send when you're ready; each campaign keeps a record of when it went out.
+      </p>
+      <p class="use"><b>Use it to:</b> announce a new article, a legal update or an office opening.</p>
+      <figure><img src="screenshots/admin-campaigns.png" alt="Email campaigns"><figcaption>Email Campaigns.</figcaption></figure>
+    </div>
+
+    <!-- ================= PRACTICE GROUP ================= -->
+    <h3 class="page-break">Practice group — clients, cases and knowledge</h3>
+    <p>The legal work itself.</p>
+
+    <div class="tab">
+      <h4>Clients</h4>
+      <p>
+        Your client register — name, company, contact details, address and notes. Opening a client shows their full
+        picture: their cases, their invoices and their history in one place.
+      </p>
+      <p>
+        When you add or edit a client you can also <strong>create a portal login for them</strong>. That single tick
+        box is what gives a client access to their own private area of the website.
+      </p>
+      <p class="use"><b>Use it to:</b> keep one reliable record per client instead of scattered notes.</p>
+      <figure><img src="screenshots/admin-clients.png" alt="The client list"><figcaption>Clients.</figcaption></figure>
+      <figure><img src="screenshots/admin-client-detail.png" alt="A single client record"><figcaption>A client record, with their cases and invoices attached.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Cases / Matters</h4>
+      <p>
+        The heart of the system. Every matter gets its own reference number and its own file containing:
+      </p>
+      <ul class="plain">
+        <li><strong>Overview</strong> — client, practice area, lead lawyer, court and case number, opposing party, priority and opening date.</li>
+        <li><strong>Team</strong> — who is working on it and in what capacity.</li>
+        <li><strong>Court Dates</strong> — hearings, with date, court and status.</li>
+        <li><strong>Deadlines</strong> — what must be filed and by when.</li>
+        <li><strong>Tasks</strong> — the work items, who owns them and how far along they are.</li>
+        <li><strong>Documents</strong> — files attached to the matter, which can be shared with the client.</li>
+        <li><strong>Notes</strong> — the running record of what happened. Notes can be marked as visible to the client or kept internal.</li>
+      </ul>
+      <p class="use"><b>Use it to:</b> answer "where are we on this matter?" in five seconds instead of five phone calls.</p>
+      <figure><img src="screenshots/admin-matters.png" alt="The case list"><figcaption>All cases, with reference, client, lead lawyer and status.</figcaption></figure>
+      <figure><img src="screenshots/admin-matter-detail.png" alt="A single case file"><figcaption>A case file — everything about one matter on one screen.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Tasks</h4>
+      <p>
+        A visual board with three columns — <strong>To Do</strong>, <strong>In Progress</strong> and
+        <strong>Completed</strong>. Each card shows who owns the task, which case it belongs to and how urgent it is.
+        Change a card's column from the drop-down on the card itself.
+      </p>
+      <p class="use"><b>Use it to:</b> run your team's week. If it isn't on the board, it isn't going to happen.</p>
+      <figure><img src="screenshots/admin-tasks.png" alt="The task board"><figcaption>The Task Board.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Conflict Check</h4>
+      <p>
+        Type a name, company, email or phone number and press <strong>Run Check</strong>. The system searches your
+        existing clients, opposing parties, matters and leads and tells you whether there's a possible conflict.
+        Every check is logged with who ran it and when.
+      </p>
+      <p class="use"><b>Use it to:</b> protect the firm. Run a check <em>before</em> accepting any new client or matter —
+      the log is your evidence that you did.</p>
+      <figure><img src="screenshots/admin-conflict-checks.png" alt="The conflict check screen"><figcaption>Conflict Check.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Document Repository</h4>
+      <p>
+        Your library of templates, precedents and case files, searchable and filterable. When you upload a newer
+        version of a document, the previous one is kept safely in its history — you can always look back at, or
+        download, an earlier version.
+      </p>
+      <p class="use"><b>Use it to:</b> stop hunting for "the latest version" of a standard agreement.</p>
+      <figure><img src="screenshots/admin-documents.png" alt="The document repository"><figcaption>Document Repository.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Knowledge Base</h4>
+      <p>Your firm's internal notes, research and how-we-do-things articles, organised by category. Staff only — never public.</p>
+      <p class="use"><b>Use it to:</b> keep hard-won knowledge inside the firm when someone goes on leave or moves on.</p>
+      <figure><img src="screenshots/admin-knowledge.png" alt="The knowledge base"><figcaption>Knowledge Base.</figcaption></figure>
+    </div>
+
+    <!-- ================= FINANCE GROUP ================= -->
+    <h3 class="page-break">Finance group — billing and money</h3>
+
+    <div class="tab">
+      <h4>Invoices</h4>
+      <p>
+        Create an invoice for a client, add as many line items as you need, and the totals calculate themselves.
+        Once issued you can <strong>record payments</strong> against it — the invoice moves from Unpaid to Partial to
+        Paid on its own — and open a clean <strong>print view</strong> to save as PDF or send to the client.
+        Clients also see their invoices in their portal.
+      </p>
+      <p class="use"><b>Use it to:</b> bill promptly and see exactly who still owes you money.</p>
+      <figure><img src="screenshots/admin-invoices.png" alt="The invoice list"><figcaption>Invoices.</figcaption></figure>
+      <figure><img src="screenshots/admin-invoice-detail.png" alt="A single invoice"><figcaption>An invoice, with its line items and payment history.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Expenses</h4>
+      <p>
+        What the firm spends — amount, category, date, receipt, which office or matter it belongs to, and whether it's
+        been approved.
+      </p>
+      <p class="use"><b>Use it to:</b> know your real profit on a matter, not just what you billed.</p>
+      <figure><img src="screenshots/admin-expenses.png" alt="Expense tracking"><figcaption>Expenses.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Reports</h4>
+      <p>
+        Choose a date range and press <strong>Filter</strong> to see cases opened, amount billed, amount collected and
+        expenses for that period — plus a breakdown of cases by status and how many cases each lawyer is leading.
+        <strong>Export CSV</strong> and <strong>Finance CSV</strong> download the figures straight into Excel, and the
+        page prints cleanly for meetings.
+      </p>
+      <p class="use"><b>Use it to:</b> run your monthly review with facts rather than impressions.</p>
+      <figure><img src="screenshots/admin-reports.png" alt="Reports and analytics"><figcaption>Reports &amp; Analytics.</figcaption></figure>
+    </div>
+
+    <!-- ================= HR GROUP ================= -->
+    <h3 class="page-break">HR &amp; Communication group — your team</h3>
+
+    <div class="tab">
+      <h4>Leave Requests</h4>
+      <p>Staff leave — type, dates, reason and status. Managers approve or reject, and the system records who decided and when.</p>
+      <p class="use"><b>Use it to:</b> keep leave decisions on record instead of in WhatsApp messages.</p>
+      <figure><img src="screenshots/admin-leave.png" alt="Leave requests"><figcaption>Leave Requests.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Attendance</h4>
+      <p>A register of who was in, and when.</p>
+      <p class="use"><b>Use it to:</b> keep a simple, honest attendance record.</p>
+      <figure><img src="screenshots/admin-attendance.png" alt="Attendance register"><figcaption>Attendance.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Performance</h4>
+      <p>Staff performance reviews — the period covered, the rating, the comments and the reviewer.</p>
+      <p class="use"><b>Use it to:</b> make appraisals consistent and documented.</p>
+      <figure><img src="screenshots/admin-performance.png" alt="Performance reviews"><figcaption>Performance.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Internal Messages</h4>
+      <p>Secure messages inside the firm, and the client conversations your team is having through the portal.</p>
+      <p class="use"><b>Use it to:</b> keep case-related conversation attached to the case, not lost in email.</p>
+      <figure><img src="screenshots/admin-messages.png" alt="Internal messages"><figcaption>Internal Messages.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Activity Feed</h4>
+      <p>A running timeline of what's been happening across the firm, plus a record of sign-ins.</p>
+      <p class="use"><b>Use it to:</b> catch up quickly after a few days away.</p>
+      <figure><img src="screenshots/admin-activity.png" alt="Activity feed"><figcaption>Activity Feed.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Announcements</h4>
+      <p>Internal notices you can aim at a particular audience — all staff, lawyers only, or clients.</p>
+      <p class="use"><b>Use it to:</b> tell everyone something once, and know it reached them.</p>
+      <figure><img src="screenshots/admin-announcements.png" alt="Announcements"><figcaption>Announcements.</figcaption></figure>
+    </div>
+
+    <!-- ================= ADMIN GROUP ================= -->
+    <h3 class="page-break">Administration group — settings for the whole firm</h3>
+    <div class="note warn">
+      <b>Restricted:</b> these six tabs only appear for Admin and Super Admin. Everyone else won't even see them in the sidebar.
+    </div>
+
+    <div class="tab">
+      <h4>Users</h4>
+      <p>Everyone who can sign in to the dashboard — their name, email, role, branch and whether their account is active.</p>
+      <p class="use"><b>Use it to:</b> add a new staff member on their first day, and switch off their account on their last.</p>
+      <figure><img src="screenshots/admin-users.png" alt="User accounts"><figcaption>Users.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Roles &amp; Permissions</h4>
+      <p>The five roles, and exactly which parts of the system each one may open.</p>
+      <p class="use"><b>Use it to:</b> give people access to what they need and nothing more.</p>
+      <figure><img src="screenshots/admin-roles.png" alt="Roles and permissions"><figcaption>Roles &amp; Permissions.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Branches</h4>
+      <p>Your offices as far as the system is concerned — staff, expenses and cases can each be tied to a branch.</p>
+      <p class="use"><b>Use it to:</b> see how each office is performing separately.</p>
+      <figure><img src="screenshots/admin-branches.png" alt="Branches"><figcaption>Branches.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Workflow Automation</h4>
+      <p>
+        Rules that run by themselves. Each rule is simply <em>"when this happens, do that"</em> — for example,
+        when a new case is opened, create a welcome task; when a consultation is booked, notify the duty lawyer;
+        when an invoice goes overdue, raise a reminder. Each rule shows how many times it has run and when it last ran.
+      </p>
+      <p class="use"><b>Use it to:</b> stop relying on people remembering the routine steps.</p>
+      <figure><img src="screenshots/admin-workflows.png" alt="Workflow automation rules"><figcaption>Workflow Automation.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Compliance</h4>
+      <p>Your register of regulatory obligations — client due diligence, data protection, practising licences — each
+      with a status, a due date and the person responsible.</p>
+      <p class="use"><b>Use it to:</b> show a regulator, at any time, that the firm has its house in order.</p>
+      <figure><img src="screenshots/admin-compliance.png" alt="Compliance register"><figcaption>Compliance.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Audit Logs</h4>
+      <p>
+        A permanent record of important changes — who changed what, on which record, from what to what, when, and from
+        which device. Passwords are never recorded.
+      </p>
+      <p class="use"><b>Use it to:</b> settle any question of "who changed this?" with evidence.</p>
+      <figure><img src="screenshots/admin-audit-logs.png" alt="Audit logs"><figcaption>Audit Logs.</figcaption></figure>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- ============ 5. CLIENT PORTAL ============ -->
+  <section id="portal" class="page-break">
+    <div class="kicker">Chapter 4 &middot; Part 3</div>
+    <h2>The client portal, tab by tab</h2>
+    <p>
+      Your clients sign in at the same address you do, and land here. It's deliberately small and simple — seven tabs,
+      no jargon. Everything a client sees is only their own.
+    </p>
+
+    <div class="tab">
+      <h4>Dashboard</h4>
+      <p>
+        A welcome screen with four tiles — <strong>active cases, upcoming appointments, outstanding balance</strong> and
+        <strong>notifications</strong> — followed by their cases, their next appointments, their recent invoices and
+        their latest notices.
+      </p>
+      <figure><img src="screenshots/client-dashboard.png" alt="The client portal dashboard"><figcaption>What a client sees when they sign in.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>My Cases</h4>
+      <p>
+        Every matter the firm is handling for them, with its reference and current status. Opening a case shows the
+        updates you've chosen to share, upcoming court dates and the documents you've released to them — and nothing you
+        haven't.
+      </p>
+      <figure><img src="screenshots/client-cases.png" alt="A client's case list"><figcaption>My Cases.</figcaption></figure>
+      <figure><img src="screenshots/client-case-detail.png" alt="A client's case detail"><figcaption>A case as the client sees it — only shared updates and shared documents appear.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Appointments</h4>
+      <p>Meetings and hearings scheduled with the firm, past and upcoming.</p>
+      <figure><img src="screenshots/client-appointments.png" alt="Client appointments"><figcaption>Appointments.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Messages</h4>
+      <p>A private conversation with their legal team. Messages sent here appear in your dashboard, so they're on record
+      against the matter rather than sitting in someone's personal email.</p>
+      <figure><img src="screenshots/client-messages.png" alt="Client messaging"><figcaption>Messages.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Documents</h4>
+      <p>Files you've shared with them, ready to download — and a place for them to upload documents you've asked for.</p>
+      <figure><img src="screenshots/client-documents.png" alt="Client documents"><figcaption>Documents.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Invoices</h4>
+      <p>Their bills with amounts, dates and whether each is unpaid, partly paid or settled. Opening one shows the line
+      items and every payment recorded against it.</p>
+      <figure><img src="screenshots/client-invoices.png" alt="Client invoices"><figcaption>Invoices.</figcaption></figure>
+      <figure><img src="screenshots/client-invoice-detail.png" alt="A client invoice in detail"><figcaption>An invoice as the client sees it.</figcaption></figure>
+    </div>
+
+    <div class="tab">
+      <h4>Notifications</h4>
+      <p>Alerts from the firm — a case update, an upcoming appointment, a new document.</p>
+      <figure><img src="screenshots/client-notifications.png" alt="Client notifications"><figcaption>Notifications.</figcaption></figure>
+    </div>
+
+    <div class="note tip">
+      <b>Why this matters:</b> most of the calls a law firm receives are clients asking "any news?". The portal answers
+      that question for them, at any hour, without taking up your team's time.
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- ============ 6. HOW TO ============ -->
+  <section id="howto" class="page-break">
+    <div class="kicker">Chapter 5 &middot; Part 4</div>
+    <h2>Everyday tasks, step by step</h2>
+    <p>The things you'll do most often, written out in full.</p>
+
+    <h3>Change your phone number, email or address on the website</h3>
+    <ol class="steps">
+      <li>In the sidebar, under <strong>Website</strong>, open <strong>Site Settings</strong>.</li>
+      <li>Scroll to the <strong>Contact</strong> box and edit the details you need to change.</li>
+      <li>Press <strong>Save</strong> at the bottom.</li>
+      <li>Press <strong>View Site</strong> at the top right to check the change on the live website.</li>
+    </ol>
+
+    <h3>Publish a new article</h3>
+    <ol class="steps">
+      <li>Under <strong>Website</strong>, open <strong>Blog</strong>, then <strong>New Post</strong>.</li>
+      <li>Fill in the title, choose a category, and add a cover image.</li>
+      <li>Write a short summary — this is what readers see in the article list.</li>
+      <li>Write the full article in the main text box.</li>
+      <li>Fill in the search-engine title and description so Google shows it well.</li>
+      <li>Turn <strong>Published</strong> on and press <strong>Save</strong>. It's live immediately.</li>
+    </ol>
+    <div class="note tip"><b>Tip:</b> leave <strong>Published</strong> off to save it as a draft, and come back to finish it later.</div>
+
+    <h3>Handle a new enquiry from the website</h3>
+    <ol class="steps">
+      <li>Under <strong>CRM</strong>, open <strong>Enquiries</strong>. New ones are marked <strong>New</strong>.</li>
+      <li>Click the enquiry to read it in full.</li>
+      <li>Reply to the person by phone or email as usual.</li>
+      <li>Set the status to <strong>Responded</strong>, then <strong>Closed</strong> once it's finished.</li>
+      <li>If it looks like real work, add them to <strong>Leads</strong> so it's tracked properly.</li>
+    </ol>
+
+    <h3>Take on a new client and open their first case</h3>
+    <ol class="steps">
+      <li>Under <strong>Practice</strong>, open <strong>Conflict Check</strong>. Search the client's name and the other side's
+      name, and press <strong>Run Check</strong>. Only continue if it comes back clear.</li>
+      <li>Open <strong>Clients</strong> and press <strong>New Client</strong>. Fill in their details and save.</li>
+      <li>Open <strong>Cases / Matters</strong> and press <strong>New Case</strong>.</li>
+      <li>Choose the client, the practice area and the lead lawyer; add the court details and opposing party.</li>
+      <li>Save. The case gets its own reference number automatically.</li>
+      <li>Open the case and add its court dates, deadlines and first tasks.</li>
+    </ol>
+
+    <h3>Give a client access to their portal</h3>
+    <ol class="steps">
+      <li>Under <strong>Practice</strong>, open <strong>Clients</strong> and press <strong>Edit</strong> on the client.</li>
+      <li>Tick the option to <strong>create a portal login</strong>, and make sure their email address is correct.</li>
+      <li>Save. An account is created for that client.</li>
+      <li>Tell the client to go to your website, add <strong>/login</strong> to the address, and sign in with that email.</li>
+    </ol>
+    <div class="note warn">
+      <b>Please note:</b> share the first password with the client through a channel you trust — a phone call or a message
+      to a number you've verified — and ask them to change it once they're in. Never send a password and an email address
+      together in the same message.
+    </div>
+
+    <h3>Send a client an invoice and record their payment</h3>
+    <ol class="steps">
+      <li>Under <strong>Finance</strong>, open <strong>Invoices</strong> and press <strong>New Invoice</strong>.</li>
+      <li>Choose the client and the case, then add a line for each item of work with its amount.</li>
+      <li>Set the issue date and due date, then save. The totals are worked out for you.</li>
+      <li>Open the invoice and use the <strong>print</strong> option to save a PDF or send it to the client.</li>
+      <li>When money comes in, open the invoice, press <strong>Record Payment</strong>, and enter the amount and date.</li>
+      <li>The invoice status updates itself, and the client sees the payment in their portal.</li>
+    </ol>
+
+    <h3>Reword or hide a section of your home page</h3>
+    <ol class="steps">
+      <li>Under <strong>Website</strong>, open <strong>Customization</strong>.</li>
+      <li>Click <strong>Homepage</strong> to see all its sections.</li>
+      <li>Find the section you want and edit its heading, text or image.</li>
+      <li>To remove a section from the page entirely, switch its visibility off instead of deleting anything.</li>
+      <li>Save, then press <strong>View Site</strong> to check the result.</li>
+    </ol>
+
+    <h3>Run your monthly review</h3>
+    <ol class="steps">
+      <li>Under <strong>Finance</strong>, open <strong>Reports</strong>.</li>
+      <li>Set the two dates to cover the month and press <strong>Filter</strong>.</li>
+      <li>Read the four tiles: cases opened, billed, collected and expenses.</li>
+      <li>Press <strong>Export CSV</strong> or <strong>Finance CSV</strong> to open the detail in Excel.</li>
+      <li>Use your browser's print option to save the page as a PDF for the meeting.</li>
+    </ol>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- ============ 7. HABITS ============ -->
+  <section id="habits" class="page-break">
+    <div class="kicker">Chapter 6 &middot; Part 5</div>
+    <h2>Good habits, safety and common questions</h2>
+
+    <h3>Five habits that keep the system useful</h3>
+    <div class="grid g2">
+      <div class="card"><b>Open the dashboard every morning</b><p>Two minutes on the overview screen tells you what needs attention today.</p></div>
+      <div class="card"><b>Record it while it's fresh</b><p>Add the case note, the task, the payment the same day. A system is only as good as what's in it.</p></div>
+      <div class="card"><b>Run the conflict check first</b><p>Before every new client and every new matter, without exception. The log is your protection.</p></div>
+      <div class="card"><b>Publish something monthly</b><p>One article a month keeps your website alive for Google and for visitors.</p></div>
+      <div class="card"><b>Switch off, don't delete</b><p>Almost everything has an active or published switch. Turning it off hides it and keeps the record.</p></div>
+      <div class="card"><b>Check the portal view</b><p>Before sharing a case note or document, remember the client will read it exactly as you wrote it.</p></div>
+    </div>
+
+    <h3>Keeping the firm's data safe</h3>
+    <ul class="plain">
+      <li>Give every person their <strong>own</strong> account. Never share one login between staff — the audit log becomes worthless if you do.</li>
+      <li>Use a long password you don't use anywhere else, and change it if you ever suspect it's been seen.</li>
+      <li>Sign out with the power button at the top right when you leave a shared computer.</li>
+      <li>When someone leaves the firm, switch their account off in <strong>Users</strong> the same day.</li>
+      <li>Give people the smallest role that lets them do their job. You can always raise it later.</li>
+    </ul>
+
+    <h3>Common questions</h3>
+    <table>
+      <tr><th>Question</th><th>Answer</th></tr>
+      <tr><td>I changed something but the website looks the same</td><td>Refresh the page in your browser (Ctrl&nbsp;+&nbsp;F5 on Windows). If the item has an <strong>active</strong> or <strong>published</strong> switch, check that it's turned on.</td></tr>
+      <tr><td>A tab is missing from my sidebar</td><td>It's not available for your role. Ask a Super Admin if you need access.</td></tr>
+      <tr><td>A red bar appeared when I saved</td><td>Something in the form needs fixing. The bar names the exact box — correct it and save again. Nothing was lost.</td></tr>
+      <tr><td>A client says they can't sign in</td><td>Check in <strong>Clients</strong> that a portal login was created and the email is spelled correctly, and in <strong>Users</strong> that the account is active.</td></tr>
+      <tr><td>Can a client see our internal notes?</td><td>No. Only notes and documents you deliberately mark as shared appear in the portal. Everything else stays private.</td></tr>
+      <tr><td>I deleted something by mistake</td><td>Contact Senux support straight away — the sooner you tell us, the better the chance of recovering it from a backup.</td></tr>
+      <tr><td>Do I need a developer to change the website?</td><td>No. Wording, pictures, sections and contact details are all yours to change from the dashboard.</td></tr>
+    </table>
+
+    <div class="note">
+      <b>Need a hand?</b> If something isn't behaving as this guide describes, message Senux Digital Solutions on WhatsApp
+      or email us — details are on the last page. Tell us which tab you were on and what you expected to happen, and we'll
+      sort it out.
+    </div>
+  </section>
+
+  </div><!-- /body -->
+
+  <!-- ============ SENUX FOOTER ============ -->
+  <div class="page-break"></div>
+
+  <div class="svc-head">
+    <div class="kicker">Built by Senux</div>
+    <h3>What else Senux can build for you</h3>
+    <p>From the website itself to the automation running behind it — here's how Senux helps you grow.</p>
+  </div>
+
+  <div class="services">
+    <div class="svc">
+      <div class="ico">
+        <svg width="62" height="46" viewBox="0 0 62 46" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="4" width="36" height="27" rx="3" fill="#FFFFFF" stroke="#224676" stroke-width="1.6"/><rect x="3" y="4" width="36" height="6" rx="3" fill="#224676"/><rect x="8" y="15" width="10" height="12" rx="1.5" fill="#EAF1FA" stroke="#3A6FB0"/><rect x="21" y="15" width="13" height="5" rx="1.5" fill="#FFC80D"/><rect x="21" y="22" width="13" height="5" rx="1.5" fill="#EAF1FA" stroke="#3A6FB0"/><rect x="31" y="21" width="27" height="21" rx="3" fill="#FFFFFF" stroke="#224676" stroke-width="1.6"/><rect x="35" y="34" width="4" height="5" fill="#3A6FB0"/><rect x="41" y="30" width="4" height="9" fill="#3A6FB0"/><rect x="47" y="26" width="4" height="13" fill="#FFC80D"/></svg>
+      </div>
+      <div class="txt">
+        <b>Web Application Development</b>
+        <p>Custom web platforms, portals, and dashboards built for performance and scale.</p>
+        <a href="https://senux.xyz">Get Started &#8594;</a>
+      </div>
+    </div>
+
+    <div class="svc">
+      <div class="ico">
+        <svg width="62" height="46" viewBox="0 0 62 46" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="4" width="21" height="38" rx="4" fill="#FFFFFF" stroke="#224676" stroke-width="1.6"/><rect x="13" y="9" width="13" height="10" rx="2" fill="#EAF1FA" stroke="#3A6FB0"/><rect x="13" y="22" width="13" height="3" rx="1.5" fill="#C7D8ED"/><rect x="13" y="27" width="9" height="3" rx="1.5" fill="#C7D8ED"/><rect x="33" y="4" width="21" height="38" rx="4" fill="#FFFFFF" stroke="#224676" stroke-width="1.6"/><polyline points="40,17 36,23 40,29" fill="none" stroke="#FFC80D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="47,17 51,23 47,29" fill="none" stroke="#FFC80D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="45" y1="16" x2="42" y2="30" stroke="#3A6FB0" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="txt">
+        <b>Mobile App Development</b>
+        <p>Native-quality iOS and Android apps built from a single, efficient codebase.</p>
+        <a href="https://senux.xyz">Get Started &#8594;</a>
+      </div>
+    </div>
+
+    <div class="svc">
+      <div class="ico">
+        <svg width="62" height="46" viewBox="0 0 62 46" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="15" r="3" fill="#224676"/><circle cx="12" cy="31" r="3" fill="#224676"/><circle cx="25" cy="23" r="3.5" fill="#3A6FB0"/><line x1="14.5" y1="16" x2="22" y2="22" stroke="#C7D8ED" stroke-width="1.4"/><line x1="14.5" y1="30" x2="22" y2="24" stroke="#C7D8ED" stroke-width="1.4"/><circle cx="44" cy="19" r="8" fill="none" stroke="#224676" stroke-width="1.6"/><path d="M44 15v8M40 19h8" stroke="#FFC80D" stroke-width="2.2" stroke-linecap="round"/><line x1="28.5" y1="23" x2="36" y2="19.5" stroke="#C7D8ED" stroke-width="1.4"/><path d="M52 33h6M55 30l3 3-3 3" fill="none" stroke="#3A6FB0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="44" cy="34" r="4" fill="none" stroke="#3A6FB0" stroke-width="1.6"/><line x1="44" y1="27" x2="44" y2="30" stroke="#C7D8ED" stroke-width="1.4"/></svg>
+      </div>
+      <div class="txt">
+        <b>AI &amp; Automation Solutions</b>
+        <p>Smart tools and AI integrations that cut repetitive work and speed up decisions.</p>
+        <a href="https://senux.xyz">Get Started &#8594;</a>
+      </div>
+    </div>
+
+    <div class="svc">
+      <div class="ico">
+        <svg width="62" height="46" viewBox="0 0 62 46" xmlns="http://www.w3.org/2000/svg"><circle cx="31" cy="23" r="15" fill="none" stroke="#224676" stroke-width="1.6" stroke-dasharray="3 3"/><path d="M27 16 L39 23 L27 30 Z" fill="#3A6FB0"/><circle cx="47" cy="11" r="2.6" fill="#FFC80D"/><circle cx="15" cy="35" r="2.6" fill="#FFC80D"/><circle cx="48" cy="34" r="2.2" fill="#3A6FB0"/></svg>
+      </div>
+      <div class="txt">
+        <b>Multimedia &amp; Digital Design</b>
+        <p>Graphics, animation, and video production that make your brand look the part.</p>
+        <a href="https://senux.xyz">Get Started &#8594;</a>
+      </div>
+    </div>
+
+    <div class="svc">
+      <div class="ico">
+        <svg width="62" height="46" viewBox="0 0 62 46" xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="40" x2="54" y2="40" stroke="#C7D8ED" stroke-width="1.4"/><rect x="12" y="27" width="6" height="13" fill="#3A6FB0"/><rect x="21" y="19" width="6" height="21" fill="#224676"/><rect x="30" y="23" width="6" height="17" fill="#FFC80D"/><circle cx="44" cy="17" r="7" fill="none" stroke="#224676" stroke-width="1.6"/><line x1="49" y1="22" x2="54" y2="27" stroke="#224676" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </div>
+      <div class="txt">
+        <b>Digital Marketing &amp; SEO</b>
+        <p>Data-backed campaigns and search strategy focused on real revenue.</p>
+        <a href="https://senux.xyz">Get Started &#8594;</a>
+      </div>
+    </div>
+
+    <div class="svc">
+      <div class="ico">
+        <svg width="62" height="46" viewBox="0 0 62 46" xmlns="http://www.w3.org/2000/svg"><rect x="23" y="16" width="16" height="14" rx="2" fill="#FFFFFF" stroke="#224676" stroke-width="1.6"/><rect x="27" y="20" width="8" height="6" rx="1" fill="#FFC80D"/><circle cx="12" cy="12" r="3" fill="#3A6FB0"/><circle cx="50" cy="12" r="3" fill="#3A6FB0"/><circle cx="12" cy="34" r="3" fill="#3A6FB0"/><circle cx="50" cy="34" r="3" fill="#3A6FB0"/><line x1="15" y1="14" x2="23" y2="19" stroke="#C7D8ED" stroke-width="1.4"/><line x1="47" y1="14" x2="39" y2="19" stroke="#C7D8ED" stroke-width="1.4"/><line x1="15" y1="32" x2="23" y2="27" stroke="#C7D8ED" stroke-width="1.4"/><line x1="47" y1="32" x2="39" y2="27" stroke="#C7D8ED" stroke-width="1.4"/></svg>
+      </div>
+      <div class="txt">
+        <b>Social Media Management</b>
+        <p>End-to-end planning, content creation, and management across your platforms.</p>
+        <a href="https://senux.xyz">Get Started &#8594;</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="senux-footer">
+    <div class="wordmark">
+      <div class="chip sm">S</div>
+      <b>Senux Digital Solutions</b>
+    </div>
+    <p class="lede">
+      Custom software that helps your business make money — from your website to the automation behind it.
+    </p>
+  </div>
+
+  <div class="contact-strip">
+    <div class="inner">
+      &#127760;&nbsp; <a href="https://senux.xyz">senux.xyz</a><br>
+      &#9993;&nbsp; <a href="mailto:business@senux.xyz">business@senux.xyz</a><br>
+      &#128172;&nbsp; WhatsApp: <a href="https://wa.me/2347072197858">+234 707 219 7858</a>
+    </div>
+  </div>
+
+  <div class="socials">
+    <a href="https://senux.xyz">in</a>
+    <a href="https://senux.xyz">f</a>
+    <a href="https://senux.xyz">X</a>
+    <a href="https://wa.me/2347072197858" class="wa">wa</a>
+  </div>
+
+  <div class="copy">
+    &copy; 2025 Senux Digital Solutions. All rights reserved.<br>
+    <a href="https://senux.xyz">Privacy Policy</a> &nbsp;&bull;&nbsp;
+    <a href="https://senux.xyz">Terms</a>
+  </div>
+
+</div><!-- /sheet -->
+</body>
+</html>

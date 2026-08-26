@@ -1,0 +1,32 @@
+/*---------------------------
+	Fonts
+----------------------------*/
+@import url('https://fonts.googleapis.com/css?family=Muli:400,600,700|Roboto+Slab:300,400,500&display=swap');
+
+// fonts
+$base-font-size: 16;
+$base-font: 'Muli', sans-serif;
+$heading-font: 'Roboto Slab', serif;
+
+
+
+// color
+//
+// NOTE: this sass tree is the template's v1.0.0 source, but the shipped
+// public/assets/css/style.css is v1.0.2 and compiles ~1,100 lines longer.
+// Recompiling from here would REGRESS the stylesheet. The brand colours below
+// are kept in sync by hand so the source doesn't contradict the CSS; the CSS is
+// the source of truth. Do not run sass over this without reconciling versions.
+$dark-gray: #2a2a2a;
+$white: #fff;
+$black: #000;
+$teal: #019ba5; // logo primary
+$near-black: #111111; // logo secondary
+$mid-blue: #687693;
+
+$theme-primary-color: $teal;
+$theme-secondary-color: $near-black;
+$body-bg-color: $white;
+$section-bg-color: #edecec;
+$text-color: $mid-blue;
+$heading-color: $near-black;

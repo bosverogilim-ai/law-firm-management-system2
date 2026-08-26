@@ -1,0 +1,83 @@
+# ---------------------------------------------------------------------------
+# Dependencies & build output (restored via composer install / npm run build)
+# ---------------------------------------------------------------------------
+/vendor
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/public/fonts-manifest.dev.json
+
+# ---------------------------------------------------------------------------
+# Environment & secrets — NEVER commit these
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+!.env.production.example
+/auth.json
+/storage/*.key
+
+# ---------------------------------------------------------------------------
+# Application data — real/seeded content, not source. Rebuilt with
+# `php artisan migrate:fresh --seed`. Excludes confidential client records.
+# ---------------------------------------------------------------------------
+/database/*.sqlite
+/database/*.sqlite-journal
+
+# Confidential uploads (client documents, matter files, receipts, resumes).
+# Kept out of version control entirely.
+/storage/app/private/*
+!/storage/app/private/.gitignore
+
+# Runtime state
+/storage/logs/*
+!/storage/logs/.gitignore
+/storage/framework/cache/*
+!/storage/framework/cache/.gitignore
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitignore
+/storage/framework/views/*
+!/storage/framework/views/.gitignore
+/storage/pail
+/bootstrap/cache/*
+!/bootstrap/cache/.gitignore
+
+# ---------------------------------------------------------------------------
+# Deploy artifacts & archives — heavy, generated, never source
+# ---------------------------------------------------------------------------
+*.zip
+/valour-chambers.zip
+/storage/app.zip
+
+# ---------------------------------------------------------------------------
+# Logs, caches, editor & OS cruft
+# ---------------------------------------------------------------------------
+*.log
+npm-debug.log
+/.phpunit.cache
+.phpunit.result.cache
+_ide_helper.php
+_ide_helper_models.php
+.phpstorm.meta.php
+.phpactor.json
+Homestead.json
+Homestead.yaml
+/.idea
+/.vscode
+/.zed
+/.nova
+/.cursor/
+/.codex
+.DS_Store
+Thumbs.db
+
+# ---------------------------------------------------------------------------
+# Client-specific / non-source assets kept out of the public portfolio repo
+# ---------------------------------------------------------------------------
+# raw brand-source files (client IP, not needed to run)
+/logo-source/
+# client host/cPanel deployment specifics
+/DEPLOY_README.txt
+# local dev tooling config
+/.claude/
