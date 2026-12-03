@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Practice Areas')
+@section('title', 'Çalışma Alanlarımız')
 
 @php
     $sections = $sections ?? collect();
@@ -11,7 +11,7 @@
 @section('content')
 <!-- end of header -->
 
-        @include('partials.page-banner', ['pageKey' => 'practice-areas', 'defaultTitle' => 'Practice Areas', 'defaultSubtitle' => 'Comprehensive legal services'])
+        @include('partials.page-banner', ['pageKey' => 'practice-areas', 'defaultTitle' => 'Çalışma Alanlarımız', 'defaultSubtitle' => 'Kapsamlı hukuki danışmanlık ve avukatlık hizmetleri'])
 
         <!-- start service-section -->
         <section class="service-section section-padding">
@@ -19,16 +19,16 @@
                 @php $si = $sec('intro'); @endphp
                 <div class="left-col">
                     <div class="inner-content">
-                        <blockquote>{{ optional($si)->extra('quote') ?: '" We are committed to providing our clients with the highest level of legal counsel, advocacy and service."' }}</blockquote>
-                        <h4>{{ optional($si)->extra('quote_author') ?: 'Managing Partner' }}</h4>
-                        <span>{{ optional($si)->extra('quote_role') ?: 'Valour Chambers' }}</span>
+                        <blockquote>{{ optional($si)->extra('quote') ?: '" Müvekkillerimize hukukun üstünlüğü ve meslek etiği çerçevesinde en özenli hukuki danışmanlık ve temsil hizmetini sunmayı ilke ediniyoruz."' }}</blockquote>
+                        <h4>{{ optional($si)->extra('quote_author') ?: 'Kurucu Avukat' }}</h4>
+                        <span>{{ optional($si)->extra('quote_role') ?: 'Atmaca Hukuk Bürosu' }}</span>
                     </div>
                 </div>
                 <div class="right-col">
                     <div class="section-title-s2">
                         <div class="icon"><i class="fi flaticon-balance"></i></div>
-                        <span>{{ optional($si)->subtitle ?: 'What we are expert at' }}</span>
-                        <h2>{{ optional($si)->title ?: 'Legal Practice Areas' }}</h2>
+                        <span>{{ optional($si)->subtitle ?: 'Hizmet Verdiğimiz Alanlar' }}</span>
+                        <h2>{{ optional($si)->title ?: 'Hukuki Çalışma Alanlarımız' }}</h2>
                         @if(optional($si)->body)<p>{{ $si->body }}</p>@endif
                     </div>
                     <div class="service-grids row-strip clearfix">
@@ -39,7 +39,7 @@
                             <p>{{ \Illuminate\Support\Str::limit(strip_tags($area->excerpt), 70) }}</p>
                         </div>
                         @empty
-                        <p>Our practice areas will be listed here soon.</p>
+                        <p>Çalışma alanlarımız yakında burada listelenecektir.</p>
                         @endforelse
                     </div>
                 </div>
