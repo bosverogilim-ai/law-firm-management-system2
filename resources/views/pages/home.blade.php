@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Home')
+@section('title', 'Ana Sayfa')
 
 @php
     $home = $home ?? collect();
@@ -29,7 +29,7 @@
                                 </div>
                                 <div class="clearfix"></div>
                                 <div data-swiper-parallax="500" class="slide-btns">
-                                    <a href="{{ $slide['button_link'] ?? '#' }}" class="theme-btn">{{ $slide['button_text'] ?? 'Learn More' }}</a>
+                                    <a href="{{ $slide['button_link'] ?? '#' }}" class="theme-btn">{{ $slide['button_text'] ?? 'Detaylı Bilgi' }}</a>
                                 </div>
                             </div>
                         </div> <!-- end slide-inner -->
@@ -58,7 +58,7 @@
                                 <span>{{ optional($s)->subtitle }}</span>
                                 <h2>{{ optional($s)->title }}</h2>
                                 <p>{{ optional($s)->body }}</p>
-                                <a href="{{ optional($s)->button_link ?: '/about' }}" class="more-about">{{ optional($s)->button_text ?: 'Read More About us' }} <i class="fi flaticon-next-1"></i></a>
+                                <a href="{{ optional($s)->button_link ?: '/about' }}" class="more-about">{{ optional($s)->button_text ?: 'Hakkımızda Daha Fazla Bilgi' }} <i class="fi flaticon-next-1"></i></a>
                             </div>
                         </div>
                     </div>
@@ -95,7 +95,7 @@
                     <div class="col col-lg-3 col-sm-6">
                         <div class="info-col"@if(optional($s)->image) style="background-image: url('{{ media_url(optional($s)->image) }}');"@endif>
                             <h4>{{ optional($s)->title }}</h4>
-                            <a href="{{ optional($s)->button_link ?: '/contact' }}" class="theme-btn-s2">{{ optional($s)->button_text ?: 'Contact with us' }}</a>
+                            <a href="{{ optional($s)->button_link ?: '/contact' }}" class="theme-btn-s2">{{ optional($s)->button_text ?: 'Bizimle İletişime Geçin' }}</a>
                         </div>
                     </div>
                     @foreach(optional($s)->extra('items', []) ?? [] as $item)
@@ -172,7 +172,7 @@
                         </div>
                         <div class="overlay">
                             <div class="content">
-                                <p class="cat">{{ $cs->practiceArea?->title ?? 'Case Study' }}</p>
+                                <p class="cat">{{ $cs->practiceArea?->title ?? 'Emsal Karar' }}</p>
                                 <h3><a href="{{ route('case-studies.show', $cs->slug) }}">{{ $cs->title }}</a></h3>
                             </div>
                         </div>
@@ -181,7 +181,7 @@
                 </div>
             </div>
             <div class="container" style="margin-top:50px;text-align:center">
-                <a href="{{ route('case-studies.index') }}" class="theme-btn">View All Case Studies</a>
+                <a href="{{ route('case-studies.index') }}" class="theme-btn">Tüm Emsal Kararları İncele</a>
             </div>
         </section>
         <!-- end case-studies-section -->
@@ -241,7 +241,7 @@
                             </div>
                             <h5>{{ optional($s)->subtitle }}</h5>
                             <h2>{{ optional($s)->title }}</h2>
-                            <a href="{{ optional($s)->button_link ?: '/consultation' }}" class="theme-btn-s3">{{ optional($s)->button_text ?: 'Make An Appointment' }}</a>
+                            <a href="{{ optional($s)->button_link ?: '/consultation' }}" class="theme-btn-s3">{{ optional($s)->button_text ?: 'Ön Görüşme Talebi Oluştur' }}</a>
                         </div>
                     </div>
                 </div>
@@ -309,23 +309,23 @@
                         <ul>
                             <li>
                                 <i class="fi flaticon-home-3"></i>
-                                <h4>Head Office</h4>
-                                <p>{{ \App\Models\SiteSetting::get('contact_address', '45 New Avenue, Boston Town') }}</p>
+                                <h4>Merkez Ofisimiz</h4>
+                                <p>{{ \App\Models\SiteSetting::get('contact_address', 'Cevizli Mah. Kartal / İstanbul') }}</p>
                             </li>
                             <li>
                                 <i class="fi flaticon-email"></i>
-                                <h4>Email Address</h4>
-                                <p>{{ \App\Models\SiteSetting::get('contact_email', 'info@valourchambers.com') }}</p>
+                                <h4>E-posta Adresimiz</h4>
+                                <p>{{ \App\Models\SiteSetting::get('contact_email', 'info@atmacahukuk.com') }}</p>
                             </li>
                             <li>
                                 <i class="fi flaticon-support"></i>
-                                <h4>Telephone</h4>
-                                <p>{{ \App\Models\SiteSetting::get('contact_phone', '+1 800 555 0100') }}</p>
+                                <h4>Telefon</h4>
+                                <p>{{ \App\Models\SiteSetting::get('contact_phone', '+90 (216) 000 00 00') }}</p>
                             </li>
                             <li>
                                 <i class="fi flaticon-clock"></i>
-                                <h4>Office Hour</h4>
-                                <p>{{ \App\Models\SiteSetting::get('office_hours', 'Mon-Sun: 10am – 7pm') }}</p>
+                                <h4>Çalışma Saatleri</h4>
+                                <p>{{ \App\Models\SiteSetting::get('office_hours', 'Pzt-Cmt: 09:00 – 18:00') }}</p>
                             </li>
                         </ul>
                     </div>
@@ -342,22 +342,22 @@
                         <form method="post" action="{{ route('contact.submit') }}" class="contact-validation-active" id="contact-form-main">
                             @csrf
                             <div>
-                                <input type="text" class="form-control" name="name" placeholder="Name*" value="{{ old('name') }}" required>
+                                <input type="text" class="form-control" name="name" placeholder="Adınız Soyadınız*" value="{{ old('name') }}" required>
                             </div>
                             <div>
-                                <input type="email" class="form-control" name="email" placeholder="Email*" value="{{ old('email') }}" required>
+                                <input type="email" class="form-control" name="email" placeholder="E-posta Adresiniz*" value="{{ old('email') }}" required>
                             </div>
                             <div>
-                                <input type="text" class="form-control" name="phone" placeholder="Phone*" value="{{ old('phone') }}">
+                                <input type="text" class="form-control" name="phone" placeholder="Telefon Numaranız*" value="{{ old('phone') }}">
                             </div>
                             <div>
-                                <input type="text" class="form-control" name="subject" placeholder="Subject" value="{{ old('subject') }}">
+                                <input type="text" class="form-control" name="subject" placeholder="Konu" value="{{ old('subject') }}">
                             </div>
                             <div class="fullwidth">
-                                <textarea class="form-control" name="message" placeholder="Case Description..." required>{{ old('message') }}</textarea>
+                                <textarea class="form-control" name="message" placeholder="Hukuki Konu / Mesajınız..." required>{{ old('message') }}</textarea>
                             </div>
                             <div class="submit-area">
-                                <button type="submit" class="theme-btn-s3">Submit It Now</button>
+                                <button type="submit" class="theme-btn-s3">Mesajı Gönder</button>
                             </div>
                         </form>
                     </div>
@@ -379,7 +379,7 @@
                             <span>{{ optional($s)->subtitle }}</span>
                             <h2>{{ optional($s)->title }}</h2>
                             <p>{{ optional($s)->body }}</p>
-                            <a href="{{ route('blog.index') }}" class="theme-btn">View All Blogs</a>
+                            <a href="{{ route('blog.index') }}" class="theme-btn">Tüm Yazıları Görüntüle</a>
                         </div>
                     </div>
                     <div class="col col-lg-8">
@@ -390,17 +390,4 @@
                                     <img src="{{ media_url($post->featured_image, 'assets/images/blog/img-1.jpg') }}" alt="{{ $post->title }}">
                                 </div>
                                 <div class="entry-details">
-                                    <div class="cat">{{ $post->category?->name ?? 'Legal Insights' }}</div>
-                                    <h3><a href="{{ route('blog.show', $post->slug) }}">{{ \Illuminate\Support\Str::limit($post->title, 55) }}</a></h3>
-                                    <a href="{{ route('blog.show', $post->slug) }}" class="read-more">Read More</a>
-                                </div>
-                            </div>
-                            @endforeach
-                        </div>
-                    </div>
-                </div>
-            </div> <!-- end container -->
-        </section>
-        <!-- end blog-section -->
-        @endif
-@endsection
+    
