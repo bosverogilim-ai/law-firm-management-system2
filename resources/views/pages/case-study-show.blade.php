@@ -21,17 +21,17 @@
                 @endif
                 <div class="project-content" style="margin-top:24px">
                     <ul class="project-meta" style="list-style:none;display:flex;flex-wrap:wrap;gap:30px;padding:0;border-bottom:1px solid #eee;padding-bottom:18px;margin-bottom:24px">
-                        <li><small>Practice Area</small><br><strong>{{ $caseStudy->practiceArea?->title ?? 'General' }}</strong></li>
-                        <li><small>Client</small><br><strong>{{ $caseStudy->client_name ?? 'Confidential' }}</strong></li>
-                        <li><small>Result</small><br><strong>{{ $caseStudy->result }}</strong></li>
-                        <li><small>Date</small><br><strong>{{ optional($caseStudy->case_date)->format('M Y') }}</strong></li>
+                        <li><small>Çalışma Alanı</small><br><strong>{{ $caseStudy->practiceArea?->title ?? 'Genel' }}</strong></li>
+                        <li><small>Taraf / Müvekkil</small><br><strong>{{ $caseStudy->client_name ?? 'Gizli Tutulmaktadır' }}</strong></li>
+                        <li><small>Karar Özeti / Sonuç</small><br><strong>{{ $caseStudy->result }}</strong></li>
+                        <li><small>Karar Tarihi</small><br><strong>{{ optional($caseStudy->case_date)->format('m.Y') }}</strong></li>
                     </ul>
                     <h2>{{ $caseStudy->title }}</h2>
                     <div class="content">{!! $caseStudy->body !!}</div>
                 </div>
 
                 @if($related->count())
-                    <h3 style="margin-top:40px">Related Case Studies</h3>
+                    <h3 style="margin-top:40px">Benzer Emsal Kararlar</h3>
                     <div class="row">
                         @foreach($related as $rc)
                             <div class="col col-md-4">
