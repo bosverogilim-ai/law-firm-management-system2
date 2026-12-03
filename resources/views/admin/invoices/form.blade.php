@@ -1,22 +1,22 @@
 @extends('layouts.admin')
-@section('title', 'New Invoice')
-@section('heading', 'New Invoice')
+@section('title', 'Yeni Fatura')
+@section('heading', 'Yeni Fatura')
 
 @section('content')
-<div class="page-head"><h1>New Invoice</h1><a href="{{ route('admin.invoices.index') }}" class="btn btn-light"><i class="ti-arrow-left"></i> Back</a></div>
+<div class="page-head"><h1>Yeni Fatura</h1><a href="{{ route('admin.invoices.index') }}" class="btn btn-light"><i class="ti-arrow-left"></i> Geri</a></div>
 <div class="panel"><div class="panel-body">
 <form method="POST" action="{{ route('admin.invoices.store') }}">
     @csrf
     <div class="form-grid">
-        <div class="form-row"><label>Client *</label><select name="client_id" required><option value="">—</option>@foreach($clients as $id=>$n)<option value="{{ $id }}">{{ $n }}</option>@endforeach</select></div>
-        <div class="form-row"><label>Matter</label><select name="matter_id"><option value="">—</option>@foreach($matters as $id=>$t)<option value="{{ $id }}">{{ $t }}</option>@endforeach</select></div>
-        <div class="form-row"><label>Issue Date *</label><input type="date" name="issue_date" value="{{ date('Y-m-d') }}" required></div>
-        <div class="form-row"><label>Due Date</label><input type="date" name="due_date" value="{{ date('Y-m-d', strtotime('+14 days')) }}"></div>
+        <div class="form-row"><label>Müvekkil *</label><select name="client_id" required><option value="">—</option>@foreach($clients as $id=>$n)<option value="{{ $id }}">{{ $n }}</option>@endforeach</select></div>
+        <div class="form-row"><label>İlgili Dava / Dosya</label><select name="matter_id"><option value="">—</option>@foreach($matters as $id=>$t)<option value="{{ $id }}">{{ $t }}</option>@endforeach</select></div>
+        <div class="form-row"><label>Düzenleme Tarihi *</label><input type="date" name="issue_date" value="{{ date('Y-m-d') }}" required></div>
+        <div class="form-row"><label>Son Ödeme Tarihi</label><input type="date" name="due_date" value="{{ date('Y-m-d', strtotime('+14 days')) }}"></div>
     </div>
 
-    <h3 style="margin:18px 0 10px">Line Items</h3>
+    <h3 style="margin:18px 0 10px">Fatura Kalemleri</h3>
     <table class="table" id="items">
-        <thead><tr><th>Description</th><th style="width:110px">Qty</th><th style="width:140px">Unit Price</th><th style="width:50px"></th></tr></thead>
+        <thead><tr><th>Açıklama</th><th style="width:110px">Miktar</th><th style="width:140px">Birim Fiyat (₺)</th><th style="width:50px"></th></tr></thead>
         <tbody>
             <tr>
                 <td><input type="text" name="items[0][description]" required></td>
@@ -26,14 +26,14 @@
             </tr>
         </tbody>
     </table>
-    <button type="button" class="btn btn-light btn-sm" onclick="addItem()"><i class="ti-plus"></i> Add Item</button>
+    <button type="button" class="btn btn-light btn-sm" onclick="addItem()"><i class="ti-plus"></i> Kalem Ekle</button>
 
     <div class="form-grid" style="margin-top:18px">
-        <div class="form-row"><label>Tax</label><input type="number" step="0.01" name="tax" value="0"></div>
-        <div class="form-row"><label>Discount</label><input type="number" step="0.01" name="discount" value="0"></div>
+        <div class="form-row"><label>KDV / Vergi Tutarı (₺)</label><input type="number" step="0.01" name="tax" value="0"></div>
+        <div class="form-row"><label>İndirim Tutarı (₺)</label><input type="number" step="0.01" name="discount" value="0"></div>
     </div>
-    <div class="form-row"><label>Notes</label><textarea name="notes"></textarea></div>
-    <button class="btn btn-primary"><i class="ti-check"></i> Create Invoice</button>
+    <div class="form-row"><label>Notlar</label><textarea name="notes"></textarea></div>
+    <button class="btn btn-primary"><i class="ti-check"></i> Faturayı Oluştur</button>
 </form>
 </div></div>
 
