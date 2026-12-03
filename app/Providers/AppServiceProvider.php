@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\PracticeArea;
 use App\Models\SiteSetting;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -23,6 +24,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        URL::forceScheme('https');
+
         // Fire workflow automation rules on key domain events.
         \App\Models\Matter::created(fn ($m) => \App\Services\WorkflowEngine::fire('matter.created', $m));
         \App\Models\Lead::created(fn ($l) => \App\Services\WorkflowEngine::fire('lead.created', $l));
