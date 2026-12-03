@@ -25,22 +25,22 @@
                     <h2>{{ $attorney->name }}</h2>
                     <span class="title" style="color:#019ba5;font-weight:600">{{ $attorney->title }}</span>
                     <ul style="list-style:none;padding:0;margin:14px 0">
-                        @if($attorney->email)<li><strong>Email:</strong> {{ $attorney->email }}</li>@endif
-                        @if($attorney->phone)<li><strong>Phone:</strong> {{ $attorney->phone }}</li>@endif
-                        @if($attorney->practiceAreas->count())<li><strong>Practice:</strong> {{ $attorney->practiceAreas->pluck('title')->join(', ') }}</li>@endif
+                        @if($attorney->email)<li><strong>E-posta:</strong> {{ $attorney->email }}</li>@endif
+                        @if($attorney->phone)<li><strong>Telefon:</strong> {{ $attorney->phone }}</li>@endif
+                        @if($attorney->practiceAreas->count())<li><strong>Çalışma Alanları:</strong> {{ $attorney->practiceAreas->pluck('title')->join(', ') }}</li>@endif
                     </ul>
                     <div class="bio">{!! $attorney->bio !!}</div>
 
                     @if($attorney->education)
-                        <h3 style="margin-top:30px">Education</h3>
+                        <h3 style="margin-top:30px">Eğitim Bilgileri</h3>
                         <ul>@foreach($attorney->education as $e)<li>{{ $e }}</li>@endforeach</ul>
                     @endif
                     @if($attorney->experience)
-                        <h3 style="margin-top:20px">Experience</h3>
+                        <h3 style="margin-top:20px">Mesleki Geçmiş</h3>
                         <ul>@foreach($attorney->experience as $e)<li>{{ $e }}</li>@endforeach</ul>
                     @endif
 
-                    <a href="{{ route('consultation') }}" class="theme-btn" style="margin-top:20px">Book a Consultation</a>
+                    <a href="{{ route('consultation') }}" class="theme-btn" style="margin-top:20px">Ön Görüşme Talebi</a>
                 </div>
             </div>
         </div>
