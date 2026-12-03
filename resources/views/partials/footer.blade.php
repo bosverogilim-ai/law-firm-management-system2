@@ -22,15 +22,15 @@
                             </ul>
                         </div>
                         <div class="logo-area">
-                            <img src="{{ !empty($settings['footer_logo']) ? asset('storage/'.$settings['footer_logo']) : asset('assets/images/footer-logo.png') }}" alt="{{ $settings['site_name'] ?? 'Valour Chambers' }}">
+                            <img src="{{ !empty($settings['footer_logo']) ? asset('storage/'.$settings['footer_logo']) : asset('assets/images/footer-logo.png') }}" alt="{{ $settings['site_name'] ?? 'Atmaca Hukuk Bürosu' }}">
                         </div>
                         <div class="newsletter-area">
                             <div class="inner">
-                                <h3>Newsletter</h3>
+                                <h3>Hukuk Bülteni</h3>
                                 <form action="{{ route('newsletter.subscribe') }}" method="post">
                                     @csrf
                                     <div class="input-1">
-                                        <input type="email" name="email" class="form-control" placeholder="Email Address *" required>
+                                        <input type="email" name="email" class="form-control" placeholder="E-posta Adresiniz *" required>
                                     </div>
                                     <div class="submit clearfix">
                                         <button type="submit"><i class="fi flaticon-paper-plane"></i></button>
@@ -48,41 +48,41 @@
             <div class="row">
                 <div class="col col-lg-3 col-md-3 col-sm-6">
                     <div class="widget about-widget">
-                        <div class="widget-title"><h3>About us</h3></div>
-                        <p>{{ $settings['footer_about'] ?? 'Valour Chambers is a full-service law firm dedicated to providing exceptional legal representation with integrity, valour, and unwavering commitment to our clients.' }}</p>
+                        <div class="widget-title"><h3>Hakkımızda</h3></div>
+                        <p>{{ $settings['footer_about'] ?? 'Atmaca Hukuk Bürosu; dürüstlük, mesleki etik ve çözüm odaklı yaklaşımıyla müvekkillerine kapsamlı hukuki danışmanlık ve avukatlık hizmeti sunmaktadır.' }}</p>
                     </div>
                 </div>
                 <div class="col col-lg-3 col-md-3 col-sm-6">
                     <div class="widget contact-widget service-link-widget">
-                        <div class="widget-title"><h3>Our Address</h3></div>
+                        <div class="widget-title"><h3>Adresimiz</h3></div>
                         <ul>
-                            <li>{{ $settings['contact_address'] ?? '45 New Avenue, Boston Town' }}</li>
-                            <li><span>Phone:</span> {{ $settings['contact_phone'] ?? '84667441' }}</li>
-                            <li><span>Email:</span> {{ $settings['contact_email'] ?? 'info@valourchambers.com' }}</li>
-                            <li><span>Office Time:</span> {{ $settings['office_hours'] ?? '10AM - 5PM' }}</li>
+                            <li>{{ $settings['contact_address'] ?? 'Cevizli Mah. Kartal / İstanbul' }}</li>
+                            <li><span>Telefon:</span> {{ $settings['contact_phone'] ?? '+90 (216) 000 00 00' }}</li>
+                            <li><span>E-posta:</span> {{ $settings['contact_email'] ?? 'info@atmacahukuk.com' }}</li>
+                            <li><span>Çalışma Saatleri:</span> {{ $settings['office_hours'] ?? '09:00 - 18:00' }}</li>
                         </ul>
                     </div>
                 </div>
                 <div class="col col-lg-3 col-md-3 col-sm-6">
                     <div class="widget link-widget">
-                        <div class="widget-title"><h3>Useful Links</h3></div>
+                        <div class="widget-title"><h3>Hızlı Bağlantılar</h3></div>
                         <ul>
-                            <li><a href="{{ route('about') }}">About us</a></li>
-                            <li><a href="{{ route('practice-areas.index') }}">Our Services</a></li>
-                            <li><a href="{{ route('contact') }}">Contact us</a></li>
-                            <li><a href="{{ route('attorneys.index') }}">Meet Team</a></li>
+                            <li><a href="{{ route('about') }}">Hakkımızda</a></li>
+                            <li><a href="{{ route('practice-areas.index') }}">Hizmetlerimiz</a></li>
+                            <li><a href="{{ route('contact') }}">İletişim</a></li>
+                            <li><a href="{{ route('attorneys.index') }}">Ekibimiz</a></li>
                         </ul>
                         <ul>
-                            <li><a href="{{ route('faqs') }}">FAQ</a></li>
-                            <li><a href="{{ route('testimonials') }}">Testimonials</a></li>
-                            <li><a href="{{ route('blog.index') }}">News</a></li>
-                            <li><a href="{{ route('careers') }}">Careers</a></li>
+                            <li><a href="{{ route('faqs') }}">Sıkça Sorulan Sorular</a></li>
+                            <li><a href="{{ route('testimonials') }}">Müvekkil Yorumları</a></li>
+                            <li><a href="{{ route('blog.index') }}">Hukuki Haberler</a></li>
+                            <li><a href="{{ route('careers') }}">Kariyer</a></li>
                         </ul>
                     </div>
                 </div>
                 <div class="col col-lg-3 col-md-3 col-sm-6">
                     <div class="widget link-widget line-widget-2">
-                        <div class="widget-title"><h3>Practice Area</h3></div>
+                        <div class="widget-title"><h3>Çalışma Alanlarımız</h3></div>
                         <ul>
                             @foreach(($navPracticeAreas ?? collect())->take(4) as $pa)
                                 <li><a href="{{ route('practice-areas.show', $pa->slug) }}">{{ $pa->title }}</a></li>
@@ -98,13 +98,13 @@
             <div class="row">
                 <div class="separator"></div>
                 <div class="col col-xs-12">
-                    <p class="copyright">Copyright &copy; {{ date('Y') }} {{ $settings['site_name'] ?? 'Valour Chambers' }}. All rights reserved.</p>
+                    <p class="copyright">Telif Hakkı &copy; {{ date('Y') }} {{ $settings['site_name'] ?? 'Atmaca Hukuk Bürosu' }}. Tüm hakları saklıdır.</p>
                     <div class="extra-link">
                         <ul>
-                            <li><a href="{{ route('contact') }}">Privacy & Policy</a></li>
-                            <li><a href="{{ route('contact') }}">Terms</a></li>
-                            <li><a href="{{ route('about') }}">About us</a></li>
-                            <li><a href="{{ route('faqs') }}">FAQ</a></li>
+                            <li><a href="{{ route('contact') }}">Gizlilik Politikası</a></li>
+                            <li><a href="{{ route('contact') }}">Kullanım Koşulları</a></li>
+                            <li><a href="{{ route('about') }}">Hakkımızda</a></li>
+                            <li><a href="{{ route('faqs') }}">SSS</a></li>
                         </ul>
                     </div>
                 </div>
