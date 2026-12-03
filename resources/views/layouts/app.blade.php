@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="author" content="Valour Chambers">
-    <meta name="description" content="@yield('meta_description', $settings['meta_description'] ?? 'Valour Chambers - Professional Law Firm providing exceptional legal representation.')">
+    <meta name="author" content="Atmaca Hukuk Bürosu">
+    <meta name="description" content="@yield('meta_description', $settings['meta_description'] ?? 'Atmaca Hukuk Bürosu - Dürüstlük, mesleki etik ve çözüm odaklı yaklaşımla kapsamlı hukuki danışmanlık ve avukatlık hizmeti.')">
 
-    <title>@yield('title', 'Valour Chambers') | {{ $settings['site_name'] ?? 'Valour Chambers' }}</title>
+    <title>@yield('title', 'Atmaca Hukuk Bürosu') | {{ $settings['site_name'] ?? 'Atmaca Hukuk Bürosu' }}</title>
 
     @if(!empty($settings['favicon']))
         <link rel="icon" href="{{ asset('storage/'.$settings['favicon']) }}">
