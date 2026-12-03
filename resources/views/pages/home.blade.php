@@ -389,5 +389,20 @@
                                 <div class="entry-media">
                                     <img src="{{ media_url($post->featured_image, 'assets/images/blog/img-1.jpg') }}" alt="{{ $post->title }}">
                                 </div>
-                                <div class="entry-details">
+                                <div class="entry-details">                                <div class="entry-details">
+                                    <div class="cat">{{ $post->category?->name ?? 'Hukuki Makaleler' }}</div>
+                                    <h3><a href="{{ route('blog.show', $post->slug) }}">{{ \Illuminate\Support\Str::limit($post->title, 55) }}</a></h3>
+                                    <a href="{{ route('blog.show', $post->slug) }}" class="read-more">Devamını Oku</a>
+                                </div>
+                            </div>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- end container -->
+        </section>
+        <!-- end blog-section -->
+        @endif
+@endsection
+
     
