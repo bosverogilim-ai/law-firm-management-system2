@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'FAQs')
+@section('title', 'Sıkça Sorulan Sorular')
 
 @php
     $sections = $sections ?? collect();
@@ -11,7 +11,7 @@
 @section('content')
 <!-- end of header -->
 
-        @include('partials.page-banner', ['pageKey' => 'faqs', 'defaultTitle' => 'Frequently Asked Questions', 'defaultSubtitle' => 'Answers to common questions'])
+        @include('partials.page-banner', ['pageKey' => 'faqs', 'defaultTitle' => 'Sıkça Sorulan Sorular', 'defaultSubtitle' => 'Hukuki süreçler hakkında en sık merak edilen soruların yanıtları'])
 
         <!-- start faq-pg-section -->
         <section class="faq-pg-section section-padding">
@@ -21,8 +21,8 @@
                     <div class="col col-lg-6 col-lg-offset-3 col-md-8 col-md-offset-2 col-sm-10 col-sm-offset-1">
                         <div class="section-title-s3">
                             <div class="icon"><i class="fi flaticon-suitcase"></i></div>
-                            <span>{{ optional($si)->subtitle ?: 'FAQ' }}</span>
-                            <h2>{{ optional($si)->title ?: 'Frequently Asked Questions' }}</h2>
+                            <span>{{ optional($si)->subtitle ?: 'S.S.S.' }}</span>
+                            <h2>{{ optional($si)->title ?: 'Sıkça Sorulan Sorular' }}</h2>
                             @if(optional($si)->body)<p>{{ $si->body }}</p>@endif
                         </div>
                     </div>
@@ -47,7 +47,7 @@
                                     </div>
                                 @endforeach
                             @empty
-                                <p>FAQs will be published here soon.</p>
+                                <p>Sıkça sorulan sorular yakında burada yayınlanacaktır.</p>
                             @endforelse
                         </div>
                     </div>
