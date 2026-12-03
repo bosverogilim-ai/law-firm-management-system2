@@ -15,7 +15,7 @@
             <div class="col col-lg-4 col-12">
                 <div class="service-sidebar">
                     <div class="widget service-list-widget">
-                        <h3>Practice Areas</h3>
+                        <h3>Çalışma Alanlarımız</h3>
                         <ul>
                             @foreach($others as $o)
                                 <li><a href="{{ route('practice-areas.show', $o->slug) }}">{{ $o->title }} <i class="ti-angle-right"></i></a></li>
@@ -24,9 +24,9 @@
                     </div>
                     <div class="widget contact-widget"@if($area->cta_image) style="background-image: url('{{ media_url($area->cta_image) }}');"@endif>
                         <div>
-                            <h3>Need Legal Help?</h3>
-                            <p>Speak with our {{ $area->title }} team today.</p>
-                            <a href="{{ route('consultation') }}" class="theme-btn">Free Consultation</a>
+                            <h3>Hukuki Bilgi mi Gerekiyor?</h3>
+                            <p>{{ $area->title }} alanındaki sorularınız için bizimle iletişime geçebilirsiniz.</p>
+                            <a href="{{ route('consultation') }}" class="theme-btn">Ön Görüşme Talebi</a>
                         </div>
                     </div>
                 </div>
@@ -40,7 +40,7 @@
                     <div class="content">{!! $area->body !!}</div>
 
                     @if($attorneys->count())
-                        <h3 style="margin-top:40px">Attorneys in this Practice</h3>
+                        <h3 style="margin-top:40px">Bu Alanda Görev Yapan Avukatlarımız</h3>
                         <div class="row">
                             @foreach($attorneys as $att)
                                 <div class="col col-md-6">
