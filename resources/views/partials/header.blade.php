@@ -7,8 +7,8 @@
                 <div class="col col-md-10">
                     <div class="contact-info">
                         <ul class="clearfix">
-                            <li><span>Call Us:</span> {{ $settings['contact_phone'] ?? '548978478' }}</li>
-                            <li><span>Email us:</span> {{ $settings['contact_email'] ?? 'info@valourchambers.com' }}</li>
+                            <li><span>Bizi Arayın:</span> {{ $settings['contact_phone'] ?? '+90 (216) 000 00 00' }}</li>
+                            <li><span>E-posta:</span> {{ $settings['contact_email'] ?? 'info@atmacahukuk.com' }}</li>
                         </ul>
                     </div>
                 </div>
@@ -37,7 +37,7 @@
         <div class="container">
             <div class="navbar-header">
                 <button type="button" class="open-btn">
-                    <span class="sr-only">Toggle navigation</span>
+                    <span class="sr-only">Menüyü Aç/Kapat</span>
                     <span class="icon-bar"></span>
                     <span class="icon-bar"></span>
                     <span class="icon-bar"></span>
@@ -49,30 +49,30 @@
                 <a class="navbar-brand" href="{{ route('home') }}">
                     <img class="logo-default"
                          src="{{ !empty($settings['logo']) ? asset('storage/'.$settings['logo']) : asset('assets/images/logo.png') }}"
-                         alt="{{ $settings['site_name'] ?? 'Valour Chambers' }}">
+                         alt="{{ $settings['site_name'] ?? 'Atmaca Hukuk Bürosu' }}">
                     @if(!empty($settings['logo_inverse']))
                         <img class="logo-inverse"
                              src="{{ asset('storage/'.$settings['logo_inverse']) }}"
-                             alt="{{ $settings['site_name'] ?? 'Valour Chambers' }}">
+                             alt="{{ $settings['site_name'] ?? 'Atmaca Hukuk Bürosu' }}">
                     @endif
                 </a>
             </div>
             <div id="navbar" class="navbar-collapse collapse navbar-right navigation-holder">
                 <button class="close-navbar"><i class="ti-close"></i></button>
                 <ul class="nav navbar-nav">
-                    <li><a href="{{ route('home') }}">Home</a></li>
+                    <li><a href="{{ route('home') }}">Ana Sayfa</a></li>
                     <li class="menu-item-has-children">
-                        <a href="{{ route('about') }}">About</a>
+                        <a href="{{ route('about') }}">Kurumsal</a>
                         <ul class="sub-menu">
-                            <li><a href="{{ route('about') }}">About the Firm</a></li>
-                            <li><a href="{{ route('attorneys.index') }}">Our Attorneys</a></li>
-                            <li><a href="{{ route('testimonials') }}">Testimonials</a></li>
-                            <li><a href="{{ route('faqs') }}">FAQs</a></li>
-                            <li><a href="{{ route('careers') }}">Careers</a></li>
+                            <li><a href="{{ route('about') }}">Hakkımızda</a></li>
+                            <li><a href="{{ route('attorneys.index') }}">Ekibimiz</a></li>
+                            <li><a href="{{ route('testimonials') }}">Müvekkil Yorumları</a></li>
+                            <li><a href="{{ route('faqs') }}">Sıkça Sorulan Sorular</a></li>
+                            <li><a href="{{ route('careers') }}">Kariyer</a></li>
                         </ul>
                     </li>
                     <li class="menu-item-has-children">
-                        <a href="{{ route('practice-areas.index') }}">Practice Areas</a>
+                        <a href="{{ route('practice-areas.index') }}">Çalışma Alanlarımız</a>
                         <ul class="sub-menu">
                             @foreach(($navPracticeAreas ?? collect()) as $pa)
                                 <li><a href="{{ route('practice-areas.show', $pa->slug) }}">{{ $pa->title }}</a></li>
@@ -80,20 +80,20 @@
                         </ul>
                     </li>
                     <li class="menu-item-has-children">
-                        <a href="{{ route('case-studies.index') }}">Case Results</a>
+                        <a href="{{ route('case-studies.index') }}">Emsal Kararlar</a>
                         <ul class="sub-menu">
-                            <li><a href="{{ route('case-studies.index') }}">Case Studies</a></li>
+                            <li><a href="{{ route('case-studies.index') }}">Dava Örnekleri</a></li>
                         </ul>
                     </li>
                     <li class="menu-item-has-children">
-                        <a href="{{ route('blog.index') }}">Insights</a>
+                        <a href="{{ route('blog.index') }}">Yayınlar</a>
                         <ul class="sub-menu">
-                            <li><a href="{{ route('blog.index') }}">Legal Insights / Blog</a></li>
-                            <li><a href="{{ route('resources') }}">Downloads & Resources</a></li>
-                            <li><a href="{{ route('locations') }}">Office Locations</a></li>
+                            <li><a href="{{ route('blog.index') }}">Hukuki Makaleler & Blog</a></li>
+                            <li><a href="{{ route('resources') }}">Dilekçe & Kaynaklar</a></li>
+                            <li><a href="{{ route('locations') }}">Ofis Adresimiz</a></li>
                         </ul>
                     </li>
-                    <li><a href="{{ route('contact') }}">Contact</a></li>
+                    <li><a href="{{ route('contact') }}">İletişim</a></li>
                 </ul>
             </div><!-- end of nav-collapse -->
 
@@ -103,14 +103,14 @@
                     <div class="header-search-form">
                         <form action="{{ route('blog.index') }}" method="get">
                             <div>
-                                <input type="text" name="q" class="form-control" placeholder="Search here...">
+                                <input type="text" name="q" class="form-control" placeholder="Site içinde ara...">
                                 <button type="submit"><i class="ti-search"></i></button>
                             </div>
                         </form>
                     </div>
                 </div>
                 <div class="header-cunsalt-btn">
-                    <a class="theme-btn" href="{{ route('consultation') }}">Free Consultation</a>
+                    <a class="theme-btn" href="{{ route('consultation') }}">Ön Görüşme Talebi</a>
                 </div>
             </div>
         </div>
