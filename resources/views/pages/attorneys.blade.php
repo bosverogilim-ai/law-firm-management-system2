@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Our Attorneys')
+@section('title', 'Avukatlarımız')
 
 @php
     $sections = $sections ?? collect();
@@ -11,7 +11,7 @@
 @section('content')
 <!-- end of header -->
 
-        @include('partials.page-banner', ['pageKey' => 'attorneys', 'defaultTitle' => 'Our Attorneys', 'defaultSubtitle' => 'Meet our experienced legal team'])
+        @include('partials.page-banner', ['pageKey' => 'attorneys', 'defaultTitle' => 'Avukatlarımız', 'defaultSubtitle' => 'Hukuk ekibimizle tanışın'])
 
         <!-- start team-section -->
         <section class="team-section section-padding">
@@ -22,8 +22,8 @@
                     <div class="col col-lg-6 col-lg-offset-3 col-md-8 col-md-offset-2 col-sm-10 col-sm-offset-1">
                         <div class="section-title-s3">
                             <div class="icon"><i class="fi flaticon-suitcase"></i></div>
-                            <span>{{ optional($si)->subtitle ?: 'Qualified Attorneys' }}</span>
-                            <h2>{{ optional($si)->title ?: 'Meet Our Experts' }}</h2>
+                            <span>{{ optional($si)->subtitle ?: 'Avukatlarımız' }}</span>
+                            <h2>{{ optional($si)->title ?: 'Hukuk Ekibimiz' }}</h2>
                             @if(optional($si)->body)<p>{{ $si->body }}</p>@endif
                         </div>
                     </div>
