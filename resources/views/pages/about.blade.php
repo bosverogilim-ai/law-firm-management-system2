@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'About the Firm')
+@section('title', 'Hakkımızda')
 
 @php
     $about = $about ?? collect();
@@ -12,15 +12,15 @@
 <!-- end of header -->
 
 
-        @include('partials.page-banner', ['pageKey' => 'about', 'defaultTitle' => 'About Us', 'defaultSubtitle' => 'Get to know Valour Chambers'])
+        @include('partials.page-banner', ['pageKey' => 'about', 'defaultTitle' => 'Hakkımızda', 'defaultSubtitle' => 'Atmaca Hukuk Bürosu\'nu yakından tanıyın'])
 
 
         @if($vis('about'))
         @php
             $s    = $sec('about');
-            $col1 = optional($s)->extra('col1') ?: 'Valour Chambers is a full-service law firm committed to delivering exceptional legal counsel across a wide range of practice areas. Founded on the principles of integrity, excellence and client service, we have earned the trust of individuals, businesses and institutions who rely on us to navigate the complexities of the law with precision and dedication.';
-            $col2 = optional($s)->extra('col2') ?: 'Our team of experienced attorneys brings deep expertise in commercial law, dispute resolution, real estate, family law and more. We understand that every client\'s situation is unique, which is why we tailor our legal strategies to meet your specific needs — delivering practical, results-driven advice that protects your interests at every stage.';
-            $col3 = optional($s)->extra('col3') ?: 'At Valour Chambers, we believe access to justice is a right, not a privilege. We are dedicated to making high-quality legal services accessible, transparent and effective. Whether you are an individual facing a personal legal challenge or a corporation requiring sophisticated transactional support, we stand ready to serve you with the highest standards of professionalism.';
+            $col1 = optional($s)->extra('col1') ?: 'Atmaca Hukuk Bürosu, geniş bir hukuki çalışma yelpazesinde özenli danışmanlık ve dava takibi hizmeti sunan tam kapsamlı bir hukuk bürosudur. Dürüstlük, meslek etiği ve müvekkil odaklı çalışma ilkeleri üzerine kurulan büromuz; hukuki süreçlerin karmaşıklığını titizlik ve kararlılıkla yönetmek isteyen gerçek ve tüzel kişilerin güvenini kazanmıştır.';
+            $col2 = optional($s)->extra('col2') ?: 'Avukatlarımız ticaret hukuku, uyuşmazlık çözümü, gayrimenkul hukuku, aile hukuku ve iş hukuku başta olmak üzere pek çok alanda derin bir mesleki birikime sahiptir. Her müvekkilimizin hukuki durumunun kendine özgü olduğunun bilinciyle, her aşamada hak ve menfaatlerinizi koruyan pratik ve çözüm odaklı hukuki stratejiler geliştiriyoruz.';
+            $col3 = optional($s)->extra('col3') ?: 'Atmaca Hukuk Bürosu olarak adalete erişimin temel bir hak olduğuna inanıyoruz. Nitelikli hukuki danışmanlık hizmetini erişilebilir, şeffaf ve etkin kılmayı hedefliyoruz. İster bireysel bir hukuki uyuşmazlıkla karşılaşın, ister kurumsal işlemleriniz için kapsamlı hukuki destek arayın; en yüksek mesleki standartlarla yanınızdayız.';
         @endphp
         <!-- start about-columns-section -->
         <section class="about-columns-section section-padding">
@@ -47,7 +47,7 @@
                 @if(optional($s)->button_text || optional($s)->button_link)
                 <div class="row">
                     <div class="col text-center" style="margin-top:28px;">
-                        <a href="{{ optional($s)->button_link ?: '/contact' }}" class="theme-btn">{{ optional($s)->button_text ?: 'Get In Touch' }}</a>
+                        <a href="{{ optional($s)->button_link ?: '/contact' }}" class="theme-btn">{{ optional($s)->button_text ?: 'İletişime Geçin' }}</a>
                     </div>
                 </div>
                 @endif
@@ -68,7 +68,7 @@
                     <div class="col col-lg-3 col-sm-6">
                         <div class="info-col"@if(optional($s)->image) style="background-image: url('{{ media_url(optional($s)->image) }}');"@endif>
                             <h4>{{ optional($s)->title }}</h4>
-                            <a href="{{ optional($s)->button_link ?: '/contact' }}" class="theme-btn-s2">{{ optional($s)->button_text ?: 'Contact with us' }}</a>
+                            <a href="{{ optional($s)->button_link ?: '/contact' }}" class="theme-btn-s2">{{ optional($s)->button_text ?: 'Bizimle İletişime Geçin' }}</a>
                         </div>
                     </div>
                     @foreach(optional($s)->extra('items', []) ?? [] as $item)
@@ -93,10 +93,10 @@
             $milestones = optional($hs)->extra('milestones', []) ?? [];
             if (empty($milestones)) {
                 $milestones = [
-                    ['year' => '2011', 'event' => 'Started The Company',  'text' => 'Valour Chambers was founded with a commitment to providing accessible, high-quality legal services to clients across Nigeria.'],
-                    ['year' => '2013', 'event' => 'Reached a Milestone',  'text' => 'Expanded our practice areas and welcomed our first team of specialist attorneys, growing our capacity to serve more clients.'],
-                    ['year' => '2015', 'event' => 'Won a Major Award',     'text' => 'Recognised nationally for excellence in legal practice and client service, affirming our dedication to the rule of law.'],
-                    ['year' => '2017', 'event' => 'Opened a New Office',   'text' => 'Opened a second office to better serve clients in more regions and bring justice closer to those who need it most.'],
+                    ['year' => 'Kuruluş', 'event' => 'Mesleki Yolculuğumuzun Başlangıcı', 'text' => 'Atmaca Hukuk Bürosu, hukukun üstünlüğü ve meslek etiği ilkeleri doğrultusunda nitelikli hukuki danışmanlık sunmak amacıyla İstanbul\'da kuruldu.'],
+                    ['year' => 'Gelişim', 'event' => 'Çalışma Alanlarının Genişlemesi',  'text' => 'Ticaret, gayrimenkul, iş ve aile hukuku alanlarında uzmanlaşan yapımızla hem bireysel hem kurumsal müvekkillerimize kapsamlı hizmet sunmaya başladık.'],
+                    ['year' => 'Kurumsallaşma', 'event' => 'Dijital Müvekkil Altyapısı',  'text' => 'Şeffaf dosya takibi ve hızlı iletişim amacıyla çevrimiçi müvekkil portalı ve dijital randevu sistemimizi devreye aldık.'],
+                    ['year' => 'Bugün', 'event' => 'Kartal Merkez Ofisimiz',   'text' => 'İstanbul Anadolu Adliyesi\'ne yakın konumdaki Kartal merkez ofisimizde hukuki danışmanlık ve dava takibi faaliyetlerimizi sürdürüyoruz.'],
                 ];
             }
         @endphp
@@ -106,8 +106,8 @@
                 <div class="row">
                     <div class="col col-lg-6 col-lg-offset-3 col-md-8 col-md-offset-2 col-sm-10 col-sm-offset-1">
                         <div class="section-title-s3">
-                            <span>{{ optional($hs)->subtitle ?: 'Story' }}</span>
-                            <h2>{{ optional($hs)->title ?: 'The Story of Us' }}</h2>
+                            <span>{{ optional($hs)->subtitle ?: 'Tarihçemiz' }}</span>
+                            <h2>{{ optional($hs)->title ?: 'Kuruluş ve Gelişim Sürecimiz' }}</h2>
                             @if(optional($hs)->body)
                             <p>{{ $hs->body }}</p>
                             @endif
@@ -145,8 +145,6 @@
         </section>
         <!-- end history-section -->
         @endif
-
-
         @php
             $hs = ($home ?? collect())->get('testimonials');
         @endphp
@@ -157,8 +155,8 @@
                 <div class="row">
                     <div class="col col-lg-5">
                         <div class="section-title-s4">
-                            <span>{{ optional($hs)->subtitle ?? 'Testimonials' }}</span>
-                            <h2>{{ optional($hs)->title ?? 'What our Clients say About us' }}</h2>
+                            <span>{{ optional($hs)->subtitle ?? 'Müvekkil Görüşleri' }}</span>
+                            <h2>{{ optional($hs)->title ?? 'Hakkımızda Paylaşılan Görüşler' }}</h2>
                             <p>{{ optional($hs)->body }}</p>
                         </div>
                     </div>
@@ -201,7 +199,7 @@
                             </div>
                             <h5>{{ optional($s)->subtitle }}</h5>
                             <h2>{{ optional($s)->title }}</h2>
-                            <a href="{{ optional($s)->button_link ?: '/consultation' }}" class="theme-btn-s3">{{ optional($s)->button_text ?: 'Make An Appointment' }}</a>
+                            <a href="{{ optional($s)->button_link ?: '/consultation' }}" class="theme-btn-s3">{{ optional($s)->button_text ?: 'Ön Görüşme Talebi Oluştur' }}</a>
                         </div>
                     </div>
                 </div>
@@ -221,8 +219,8 @@
                     @if(!$ht || $ht->is_active)
                     <div class="col col-lg-6 col-lg-offset-3 col-md-8 col-md-offset-2 col-sm-10 col-sm-offset-1">
                         <div class="section-title-s3">
-                            <span>{{ optional($ht)->subtitle ?? 'Qualified Attorneys' }}</span>
-                            <h2>{{ optional($ht)->title ?? 'Meet Our Experts' }}</h2>
+                            <span>{{ optional($ht)->subtitle ?? 'Avukatlarımız' }}</span>
+                            <h2>{{ optional($ht)->title ?? 'Hukuk Ekibimiz' }}</h2>
                             <p>{{ optional($ht)->body }}</p>
                         </div>
                     </div>
@@ -268,8 +266,8 @@
                 <div class="row">
                     <div class="col col-lg-6 col-lg-offset-3 col-md-8 col-md-offset-2 col-sm-10 col-sm-offset-1">
                         <div class="section-title-s3 text-center">
-                            <span>{{ optional($hb)->subtitle ?? 'Latest Blog' }}</span>
-                            <h2>{{ optional($hb)->title ?? 'Check Our Latest Tips & News' }}</h2>
+                            <span>{{ optional($hb)->subtitle ?? 'Hukuki Yayınlar' }}</span>
+                            <h2>{{ optional($hb)->title ?? 'Güncel Hukuki Makaleler ve Bilgilendirmeler' }}</h2>
                             @if(optional($hb)->body)<p>{{ $hb->body }}</p>@endif
                         </div>
                     </div>
@@ -281,15 +279,15 @@
                             <img src="{{ media_url($post->featured_image, 'assets/images/blog/img-1.jpg') }}" alt="{{ $post->title }}">
                         </div>
                         <div class="entry-details">
-                            <div class="cat">{{ $post->category?->name ?? 'Legal Insights' }}</div>
+                            <div class="cat">{{ $post->category?->name ?? 'Hukuki Makaleler' }}</div>
                             <h3><a href="{{ route('blog.show', $post->slug) }}">{{ \Illuminate\Support\Str::limit($post->title, 55) }}</a></h3>
-                            <a href="{{ route('blog.show', $post->slug) }}" class="read-more">Read More</a>
+                            <a href="{{ route('blog.show', $post->slug) }}" class="read-more">Devamını Oku</a>
                         </div>
                     </div>
                     @endforeach
                 </div>
                 <div class="text-center" style="margin-top:36px;">
-                    <a href="{{ route('blog.index') }}" class="theme-btn">View All Blogs</a>
+                    <a href="{{ route('blog.index') }}" class="theme-btn">Tüm Yazıları Görüntüle</a>
                 </div>
             </div>
         </section>
